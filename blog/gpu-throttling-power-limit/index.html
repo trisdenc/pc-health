@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU throttling: read the clock limit reasons | PC Health</title>
+<meta name="description" content="Power limit, thermal slowdown or hardware slowdown? How to see why your graphics card holds its clocks back, which reasons are normal, and how to fix the rest.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/gpu-throttling-power-limit/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="GPU throttling: read the clock limit reasons | PC Health">
+<meta property="og:description" content="Power limit, thermal slowdown or hardware slowdown? How to see why your graphics card holds its clocks back, which reasons are normal, and how to fix the rest.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/gpu-throttling-power-limit/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Is your graphics card throttling? How to read the GPU's clock limit reasons","description":"Power limit, thermal slowdown or hardware slowdown? How to see why your graphics card holds its clocks back, which reasons are normal, and how to fix the rest.","articleSection":"Deep dives","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/gpu-throttling-power-limit/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"Is your graphics card throttling? How to read the GPU's clock limit reasons","item":"https://trisdenc.github.io/pc-health/blog/gpu-throttling-power-limit/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Deep dives</p>
+  <header class="arthead">
+    <h1>Is your graphics card throttling? How to read the GPU&#39;s clock limit reasons</h1>
+    <p class="lead">Power limit, thermal slowdown or hardware slowdown? How to see why your graphics card holds its clocks back, which reasons are normal, and how to fix the rest.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 5 min read &middot; <a href="../index.html#deep-dives">Deep dives</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>Your graphics card is advertised with one boost clock, but in games it runs lower, the clock bounces around, or performance fades after twenty minutes of play. The card is limiting itself, and the driver records why. The useful question is which limit it's hitting, because some are how the card was designed to work and others need fixing.</p>
+<h2 id="a-modern-gpu-always-runs-against-some-limit">A modern GPU always runs against some limit</h2>
+<p>NVIDIA's GPU Boost (and its equivalents on AMD and Intel cards) doesn't hold a fixed clock. It raises clock and voltage step by step until it reaches a limit: power, temperature, voltage, or running out of work. Under full load <em>something</em> always holds the clock back.</p>
+<p>So a card sitting at its power limit while you play is normal. A card sitting at its temperature limit, or one whose hardware protection keeps cutting in, is not.</p>
+<h2 id="reading-the-reasons-on-an-nvidia-card">Reading the reasons on an NVIDIA card</h2>
+<p>The NVIDIA driver installs <code>nvidia-smi</code>, a command-line tool that is already on your path. With a game running (windowed, so you can reach PowerShell), run:</p>
+<pre><code class="language-powershell">nvidia-smi -q -d PERFORMANCE
+</code></pre>
+<p>Under <strong>Clocks Event Reasons</strong> (called <em>Clocks Throttle Reasons</em> on older drivers) each reason shows <em>Active</em> or <em>Not Active</em>. Recent drivers also print <strong>Clocks Event Reasons Counters</strong>: the total time each reason has been active since the driver loaded, which tells you more than a single snapshot.</p>
+<p>To log the important values once a second while you play:</p>
+<pre><code class="language-powershell">nvidia-smi --query-gpu=temperature.gpu,clocks.gr,power.draw,power.limit,clocks_event_reasons.sw_power_cap,clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_slowdown --format=csv -l 1
+</code></pre>
+<p>Press <strong>Ctrl+C</strong> to stop. On older drivers, replace <code>clocks_event_reasons</code> with <code>clocks_throttle_reasons</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>What it means</th>
+<th>Normal under load?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle</td>
+<td>Nothing to do, so the clock drops</td>
+<td>Yes, at the desktop</td>
+</tr>
+<tr>
+<td>SW Power Cap</td>
+<td>The card is at its power limit and the driver trims the clock to stay within it</td>
+<td>Yes. This is GPU Boost working as designed</td>
+</tr>
+<tr>
+<td>Reliability, Board Limit (recent drivers)</td>
+<td>Clock held back to stay within voltage and lifetime limits</td>
+<td>Usually, at the top of the boost range</td>
+</tr>
+<tr>
+<td>SW Thermal Slowdown</td>
+<td>The GPU is above its maximum operating temperature, so the driver cuts the clock</td>
+<td>No. Improve cooling</td>
+</tr>
+<tr>
+<td>HW Slowdown</td>
+<td>A hardware protection has cut the clock by half or more</td>
+<td>No, if it happens repeatedly</td>
+</tr>
+<tr>
+<td>HW Thermal Slowdown</td>
+<td>Hardware slowdown caused by temperature</td>
+<td>No</td>
+</tr>
+<tr>
+<td>HW Power Brake Slowdown</td>
+<td>An external power-brake signal, for example from the power supply</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>NVIDIA notes that HW Slowdown can also flicker on during a power-state or clock change, so a single blip isn't a fault; what matters is how often it appears during play.</p>
+<p><strong>GPU-Z</strong> shows similar information on its <strong>Sensors</strong> tab as <strong>PerfCap Reason</strong>: <em>Pwr</em> (power), <em>Thrm</em> (thermal), <em>VRel</em> and <em>VOp</em> (voltage limits) and <em>Util</em> (not enough work). Pwr, VRel and VOp under load are normal.</p>
+<h2 id="temperatures-beyond-the-main-gpu-sensor">Temperatures beyond the main GPU sensor</h2>
+<p>The &quot;GPU temperature&quot; most tools show is one sensor. Many cards report more, and HWiNFO shows them:</p>
+<ul>
+<li><strong>Hot spot</strong>: the hottest point across the die. It always reads higher than the main GPU temperature. If the gap has grown much wider than it was when the card was new, the thermal paste may have dried out or the cooler may not be pressing evenly.</li>
+<li><strong>Memory junction temperature</strong>: reported by cards with GDDR6X memory, among others. The memory runs hot, and the thermal pads that cool it are a common weak point on older cards.</li>
+</ul>
+<h2 id="video-memory-running-out-looks-like-throttling">Video memory running out looks like throttling</h2>
+<p>When a game needs more video memory (VRAM) than the card has, the clock doesn't drop but FPS does, and the game stutters, which is often blamed on throttling. Watch <strong>Task Manager → Performance → GPU</strong>: if <strong>Dedicated GPU memory</strong> sits at the card's limit while <strong>Shared GPU memory</strong> climbs, textures are spilling into system RAM over PCIe. Lowering texture quality one step is the fix. The same spill is why a narrow PCIe link hurts most on cards with little VRAM: <a href="../gpu-pcie-link-speed/index.html">is your graphics card running at x16?</a></p>
+<h2 id="fixes-matched-to-the-reason">Fixes, matched to the reason</h2>
+<p><strong>Power cap only:</strong> nothing is wrong. If the card allows it, raising the power limit in MSI Afterburner or the maker's utility buys a little more clock for more heat and power.</p>
+<p><strong>Thermal slowdown:</strong></p>
+<ol>
+<li>Clean the dust out of the heatsink fins and fans.</li>
+<li>Improve case airflow: intake at the front, exhaust at the rear and top, nothing blocking the card's fans.</li>
+<li>Set a more aggressive fan curve in MSI Afterburner or the card maker's utility.</li>
+<li>On older cards, new thermal paste and pads can bring temperatures back down. This means taking the card apart, which can affect the warranty, and pads must match the original thickness. A repair shop can do it if you'd rather not.</li>
+</ol>
+<p><strong>Hardware slowdown or power brake:</strong></p>
+<ul>
+<li>Check that every power connector is pushed fully home, especially 12VHPWR and 12V-2x6 connectors, where a partly inserted plug is a known problem.</li>
+<li>On a power-hungry card, run a separate PCIe power cable from the power supply to each 8-pin socket instead of one cable with a daisy-chained second plug.</li>
+<li>Check the power supply is rated for the card. Short power spikes can trip an undersized or ageing unit, which can also cause sudden restarts logged as <a href="../kernel-power-41/index.html">Kernel-Power 41</a>.</li>
+</ul>
+<p><strong>Undervolting</strong> helps with power and heat alike. MSI Afterburner's voltage/frequency curve editor lets you run the same clock at a lower voltage, so the card draws less, runs cooler and often holds its clock better. Each chip differs, so find a stable undervolt by testing; an unstable one shows up as game crashes or <a href="../display-driver-stopped-responding/index.html">display driver resets</a>.</p>
+<h2 id="amd-and-intel-graphics-cards">AMD and Intel graphics cards</h2>
+<p>The reason list above is NVIDIA's. AMD Software: Adrenalin Edition and Intel's graphics software both show clocks, temperatures and power while you play, and HWiNFO reads the sensors on cards from all three makers. The principle is the same: a card at its power limit is normal, a card at its temperature limit needs better cooling.</p>
+<h2 id="how-pc-health-helps">How PC Health helps</h2>
+<p>PC Health's <strong>GPU &amp; drives</strong> page reads temperature, clocks, power against the limit, VRAM, fan speed and PCIe link every second on NVIDIA, AMD and Intel cards. On NVIDIA cards it also shows the reason the driver is holding the clock back; AMD and Intel drivers don't share their reasons with other apps, so there it judges throttling from the card's temperature warning point and power limit. Its findings separate the normal case (&quot;GPU runs into its power limit under load&quot;) from the ones worth acting on: thermal throttling, hardware slowdown (NVIDIA), a temperature close to the card's slowdown point, and full video memory. When a game hitches while the GPU was throttling, the flight recorder names that as the cause.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Troubleshooting" data-text="why your games stutter on windows 11, and how to find the cause high fps but the game still hitches? stutter is a frame-time problem, not an fps problem. here is how to measure it and track down the eight usual causes." href="../../blog/game-stutter-windows-11/index.html"><span class="cat">Troubleshooting</span><h2>Why your games stutter on Windows 11, and how to find the cause</h2><p>High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.</p><span class="meta">1 December 2026 &middot; 6 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="is your graphics card running at x16? how to check the pcie link gpu-z says x8, x4 or pcie 1.1? how to check your graphics card&#39;s pcie link width and generation properly, why it drops at idle, and what causes a slow link." href="../../blog/gpu-pcie-link-speed/index.html"><span class="cat">Troubleshooting</span><h2>Is your graphics card running at x16? How to check the PCIe link</h2><p>GPU-Z says x8, x4 or PCIe 1.1? How to check your graphics card&#39;s PCIe link width and generation properly, why it drops at idle, and what causes a slow link.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="&quot;display driver stopped responding and has recovered&quot;: what it means and how to fix it the screen goes black for a second, the game crashes, and event viewer blames nvlddmkm or amdkmdag. here is how windows&#39; gpu timeout works and how to find what&#39;s really failing." href="../../blog/display-driver-stopped-responding/index.html"><span class="cat">Troubleshooting</span><h2>&quot;Display driver stopped responding and has recovered&quot;: what it means and how to fix it</h2><p>The screen goes black for a second, the game crashes, and Event Viewer blames nvlddmkm or amdkmdag. Here is how Windows&#39; GPU timeout works and how to find what&#39;s really failing.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#a-modern-gpu-always-runs-against-some-limit">A modern GPU always runs against some limit</a></li><li><a href="#reading-the-reasons-on-an-nvidia-card">Reading the reasons on an NVIDIA card</a></li><li><a href="#temperatures-beyond-the-main-gpu-sensor">Temperatures beyond the main GPU sensor</a></li><li><a href="#video-memory-running-out-looks-like-throttling">Video memory running out looks like throttling</a></li><li><a href="#fixes-matched-to-the-reason">Fixes, matched to the reason</a></li><li><a href="#amd-and-intel-graphics-cards">AMD and Intel graphics cards</a></li><li><a href="#how-pc-health-helps">How PC Health helps</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

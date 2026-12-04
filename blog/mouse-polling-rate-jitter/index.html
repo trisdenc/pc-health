@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test mouse polling rate and fix jitter | PC Health</title>
+<meta name="description" content="Mouse feels jittery? How to measure its real polling rate, tell jitter from a low rate, and fix the usual causes: USB ports, wireless, drivers and settings.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/mouse-polling-rate-jitter/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="Test mouse polling rate and fix jitter | PC Health">
+<meta property="og:description" content="Mouse feels jittery? How to measure its real polling rate, tell jitter from a low rate, and fix the usual causes: USB ports, wireless, drivers and settings.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/mouse-polling-rate-jitter/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to test your mouse polling rate and fix jitter","description":"Mouse feels jittery? How to measure its real polling rate, tell jitter from a low rate, and fix the usual causes: USB ports, wireless, drivers and settings.","articleSection":"Troubleshooting","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/mouse-polling-rate-jitter/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"How to test your mouse polling rate and fix jitter","item":"https://trisdenc.github.io/pc-health/blog/mouse-polling-rate-jitter/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Troubleshooting</p>
+  <header class="arthead">
+    <h1>How to test your mouse polling rate and fix jitter</h1>
+    <p class="lead">Mouse feels jittery? How to measure its real polling rate, tell jitter from a low rate, and fix the usual causes: USB ports, wireless, drivers and settings.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 5 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>Your aim feels inconsistent, the cursor moves in small jumps, or a new gaming mouse doesn't feel any better than the old one. Before blaming the sensor, check two things: whether the mouse is really reporting at the rate it's set to, and whether those reports arrive at an even pace. The first is the polling rate; the second is jitter.</p>
+<h2 id="what-the-polling-rate-is">What the polling rate is</h2>
+<p>A USB mouse doesn't push movement to the PC continuously. It sends small reports, and the polling rate is how often it's allowed to send one.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Polling rate</th>
+<th>Time between reports</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>125 Hz</td>
+<td>8 ms</td>
+<td>Office mice, the USB default</td>
+</tr>
+<tr>
+<td>500 Hz</td>
+<td>2 ms</td>
+<td>Older or budget gaming mice</td>
+</tr>
+<tr>
+<td>1000 Hz</td>
+<td>1 ms</td>
+<td>The usual gaming setting</td>
+</tr>
+<tr>
+<td>4000 Hz</td>
+<td>0.25 ms</td>
+<td>High-end gaming mice</td>
+</tr>
+<tr>
+<td>8000 Hz</td>
+<td>0.125 ms</td>
+<td>High-end gaming mice</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rates above 1000 Hz need a mouse and receiver that use high-speed USB, because the slower full-speed USB used by most mice can't poll more often than once per millisecond. Many wireless mice also run at a lower rate over Bluetooth than over their 2.4 GHz receiver.</p>
+<p>A mouse only sends reports while it moves or a button changes. That's why every polling-rate test asks you to move the mouse quickly; a slow or stationary mouse reads lower than its setting.</p>
+<h2 id="how-to-measure-it">How to measure it</h2>
+<p>Use a tool that reads <strong>raw input</strong>, the reports as they arrive from the device before Windows applies pointer speed or acceleration. The open-source MouseTester is one example. Browser-based polling testers are convenient but can under-read high rates, because browsers may group pointer events.</p>
+<p>Move the mouse in fast, steady circles for a few seconds and look at two results:</p>
+<ul>
+<li><strong>The rate</strong>, which should be close to the value set in the mouse's software.</li>
+<li><strong>The spread of intervals.</strong> At 1000 Hz, nearly every report should arrive about 1 ms after the previous one.</li>
+</ul>
+<h2 id="jitter-is-not-the-same-as-a-low-polling-rate">Jitter is not the same as a low polling rate</h2>
+<p>A <strong>low polling rate</strong> is consistent but coarse: at 125 Hz every report is 8 ms apart, so the cursor moves in larger steps. <strong>Jitter</strong> means the intervals are irregular: 1 ms, 1 ms, 3 ms, 0.5 ms, 2 ms. The average can still read 1000 Hz while the movement feels uneven, because the game sees movement arrive in bursts.</p>
+<p>A third problem is often called jitter too: the cursor shaking while the mouse is still or moving slowly. That usually comes from the sensor and surface (a dirty sensor, a reflective or worn mouse pad, the lift-off setting), not from USB timing.</p>
+<h2 id="causes-of-uneven-polling-and-fixes">Causes of uneven polling, and fixes</h2>
+<p><strong>USB hubs, front-panel ports and extension cables.</strong> Front-panel ports reach the motherboard through an internal cable, and hubs share bandwidth and add another controller in the path. Plug the mouse, or its wireless receiver, directly into a rear motherboard port.</p>
+<p><strong>Wireless interference.</strong> The 2.4 GHz band is shared with Wi-Fi, Bluetooth and other wireless devices, and USB 3 ports, cables and devices are known to emit noise in that band. A receiver plugged into the back of the PC, next to a USB 3 drive, sits behind a metal case far from the mouse. Use the extension adapter many wireless mice come with to put the receiver on the desk, close to the mouse, and away from USB 3 devices and the Wi-Fi router.</p>
+<p><strong>Very high polling rates.</strong> Every report is work for Windows and for the game. At 4000 or 8000 Hz that adds up, and some games, especially older ones, can lose FPS or stutter. If you see that, try 1000 Hz and compare.</p>
+<p><strong>Driver latency.</strong> If a driver holds a CPU core too long, mouse reports queue up and arrive in bursts. That causes jitter even with a perfect mouse and port, usually together with audio crackle. See <a href="../dpc-latency/index.html">DPC latency explained</a>.</p>
+<p><strong>Peripheral software.</strong> Lighting and macro suites run in the background and some poll devices constantly. Many mice store the polling rate and DPI in their own memory, so once they're set you may be able to close the software and test whether the jitter goes away. Other background apps can matter too: <a href="../background-apps-gaming/index.html">background apps that hurt gaming</a>.</p>
+<h2 id="turn-off-mouse-acceleration">Turn off mouse acceleration</h2>
+<p>Windows' <strong>Enhance pointer precision</strong> setting is mouse acceleration: how far the cursor moves depends on how fast you move the mouse, not only how far. That makes muscle memory inconsistent. Turn it off in <strong>Settings → Bluetooth &amp; devices → Mouse → Additional mouse settings → Pointer Options</strong>, and untick <strong>Enhance pointer precision</strong>.</p>
+<p>To check the current state:</p>
+<pre><code class="language-powershell">Get-ItemProperty 'HKCU:\Control Panel\Mouse' | Select-Object MouseSpeed, MouseThreshold1, MouseThreshold2
+</code></pre>
+<p><code>MouseSpeed</code> 0 means acceleration is off; 1 means it's on. Change it through the dialog above rather than the registry, because Windows only applies a registry edit after you sign out. Many games read raw input and ignore this setting, but the desktop and some games don't.</p>
+<p>Leave the pointer speed slider in <strong>Settings → Bluetooth &amp; devices → Mouse</strong> at its default middle position if you want one mouse count to move the cursor one pixel, and set sensitivity with the mouse's DPI instead.</p>
+<p>If the mouse is fine but the game still feels uneven, the problem may be frame delivery rather than input: see <a href="../game-stutter-windows-11/index.html">why your games stutter</a>.</p>
+<h2 id="how-pc-health-helps">How PC Health helps</h2>
+<p>PC Health's <strong>Mouse &amp; frame tests</strong> page reads the raw USB reports from your mouse and timestamps each one with the high-resolution clock, then shows the real polling rate, average interval, jitter and the worst gap, with a plain verdict on whether polling is stable. The <strong>Latency &amp; stutter</strong> page flags <strong>Enhance pointer precision</strong> when it's on and turns it off with one click, and with administrator rights its scan names the driver that held the CPU the longest.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Deep dives" data-text="dpc latency explained: the hidden cause of mouse jitter, audio crackle and micro-stutter when a driver holds a cpu core too long, audio crackles, the mouse skips and games hitch. here is how dpc latency works, how to find the driver responsible, and what fixes it." href="../../blog/dpc-latency/index.html"><span class="cat">Deep dives</span><h2>DPC latency explained: the hidden cause of mouse jitter, audio crackle and micro-stutter</h2><p>When a driver holds a CPU core too long, audio crackles, the mouse skips and games hitch. Here is how DPC latency works, how to find the driver responsible, and what fixes it.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="why your games stutter on windows 11, and how to find the cause high fps but the game still hitches? stutter is a frame-time problem, not an fps problem. here is how to measure it and track down the eight usual causes." href="../../blog/game-stutter-windows-11/index.html"><span class="cat">Troubleshooting</span><h2>Why your games stutter on Windows 11, and how to find the cause</h2><p>High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.</p><span class="meta">1 December 2026 &middot; 6 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="which background apps hurt gaming performance? overlays, background recording, rgb suites and sensor polling can cause stutter in games. which background apps matter, and how to test them before and after." href="../../blog/background-apps-gaming/index.html"><span class="cat">Troubleshooting</span><h2>Which background apps hurt gaming performance?</h2><p>Overlays, background recording, RGB suites and sensor polling can cause stutter in games. Which background apps matter, and how to test them before and after.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-the-polling-rate-is">What the polling rate is</a></li><li><a href="#how-to-measure-it">How to measure it</a></li><li><a href="#jitter-is-not-the-same-as-a-low-polling-rate">Jitter is not the same as a low polling rate</a></li><li><a href="#causes-of-uneven-polling-and-fixes">Causes of uneven polling, and fixes</a></li><li><a href="#turn-off-mouse-acceleration">Turn off mouse acceleration</a></li><li><a href="#how-pc-health-helps">How PC Health helps</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

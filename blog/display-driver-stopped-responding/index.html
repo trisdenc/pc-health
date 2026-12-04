@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Display driver stopped responding (nvlddmkm): fix | PC Health</title>
+<meta name="description" content="The screen goes black for a second, the game crashes, and Event Viewer blames nvlddmkm or amdkmdag. Here is how Windows&#39; GPU timeout works and how to find what&#39;s really failing.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/display-driver-stopped-responding/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="Display driver stopped responding (nvlddmkm): fix | PC Health">
+<meta property="og:description" content="The screen goes black for a second, the game crashes, and Event Viewer blames nvlddmkm or amdkmdag. Here is how Windows&#39; GPU timeout works and how to find what&#39;s really failing.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/display-driver-stopped-responding/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"\"Display driver stopped responding and has recovered\": what it means and how to fix it","description":"The screen goes black for a second, the game crashes, and Event Viewer blames nvlddmkm or amdkmdag. Here is how Windows' GPU timeout works and how to find what's really failing.","articleSection":"Troubleshooting","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/display-driver-stopped-responding/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"\"Display driver stopped responding and has recovered\": what it means and how to fix it","item":"https://trisdenc.github.io/pc-health/blog/display-driver-stopped-responding/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Troubleshooting</p>
+  <header class="arthead">
+    <h1>&quot;Display driver stopped responding and has recovered&quot;: what it means and how to fix it</h1>
+    <p class="lead">The screen goes black for a second, the game crashes, and Event Viewer blames nvlddmkm or amdkmdag. Here is how Windows&#39; GPU timeout works and how to find what&#39;s really failing.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 4 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>The screen flashes black, the game freezes or closes, and a moment later the desktop comes back. Windows may show <em>&quot;Display driver stopped responding and has recovered&quot;</em>. In Event Viewer you'll find <strong>Event ID 4101</strong> from <em>Display</em>, naming <code>nvlddmkm</code> (NVIDIA), <code>amdkmdag</code> (AMD) or <code>igfx</code> (Intel graphics).</p>
+<h2 id="what-windows-is-doing">What Windows is doing</h2>
+<p>Windows has a safety net called <strong>Timeout Detection and Recovery (TDR)</strong>. It regularly checks that the graphics card is responding. If the GPU doesn't finish its work within <strong>2 seconds</strong> by default, Windows assumes it has hung, resets the graphics driver, and carries on.</p>
+<p>That reset is what you see as the black flash. Anything that was using the GPU at that moment, usually your game, often crashes because its graphics device was pulled away from it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Black flash, desktop returns, Event 4101</td>
+<td>GPU hung; Windows recovered it</td>
+</tr>
+<tr>
+<td>&quot;LiveKernelEvent 141&quot; or &quot;117&quot; in Reliability Monitor</td>
+<td>The same recovery, logged as a hardware error report</td>
+</tr>
+<tr>
+<td>Blue screen <code>VIDEO_TDR_FAILURE</code> (<code>0x116</code>)</td>
+<td>Recovery failed and Windows had to stop</td>
+</tr>
+<tr>
+<td>Screen goes black and the PC switches off</td>
+<td>Not a TDR. Read <a href="../kernel-power-41/index.html">Kernel-Power 41</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The driver name in the error is <strong>where the hang was detected, not necessarily what caused it</strong>. nvlddmkm is in nearly every NVIDIA TDR because it's the NVIDIA driver, whatever made the GPU stop responding.</p>
+<h2 id="causes-roughly-from-most-to-least-common">Causes, roughly from most to least common</h2>
+<ol>
+<li><strong>An unstable GPU overclock or undervolt</strong>, including factory overclocks and settings in MSI Afterburner, the NVIDIA app or AMD Adrenalin. A tune that passes a benchmark can still fail in one particular game.</li>
+<li><strong>A damaged or mismatched driver install</strong>, especially after many updates on top of each other.</li>
+<li><strong>A driver bug</strong> affecting one game or one driver version.</li>
+<li><strong>Power delivery:</strong> a power supply that can't handle the card's load spikes, a daisy-chained PCIe power cable, or a 12VHPWR/12V-2x6 connector that isn't fully seated.</li>
+<li><strong>Heat:</strong> a GPU or its memory overheating, often from dust or a failing fan.</li>
+<li><strong>System instability elsewhere:</strong> unstable RAM settings (XMP/EXPO), or an affected <a href="../intel-13th-14th-gen-crashes/index.html">Intel 13th/14th-gen CPU</a>.</li>
+<li><strong>A failing graphics card</strong>, after everything else is ruled out.</li>
+</ol>
+<h2 id="fixes-in-the-order-worth-trying">Fixes, in the order worth trying</h2>
+<h3 id="remove-all-gpu-tuning">1. Remove all GPU tuning</h3>
+<p>Reset clocks, voltage curves and power limits to default in every tuning tool you have, and close those tools. If the card is factory overclocked, try its &quot;silent&quot; or reference BIOS mode if it has one. Then test the game that crashed.</p>
+<h3 id="clean-install-the-driver">2. Clean-install the driver</h3>
+<p>Use the driver installer's clean installation option. If that doesn't help, <strong>Display Driver Uninstaller (DDU)</strong> in Safe Mode removes every trace of the old driver; then install a fresh one. If the problem started after a driver update, try the previous version.</p>
+<h3 id="check-power-and-cables">3. Check power and cables</h3>
+<ul>
+<li>Use one cable per power socket on the card, not one cable with a second plug daisy-chained off it.</li>
+<li>Push 16-pin connectors all the way in.</li>
+<li>As a test, lower the GPU power limit to 80–85%. If the crashes stop, power delivery is a strong suspect.</li>
+</ul>
+<h3 id="check-temperatures">4. Check temperatures</h3>
+<p>Watch GPU temperature, and memory or hotspot temperature if your tool shows it, during the game that crashes. If either sits near its limit, clean the card and check the fans.</p>
+<h3 id="try-a-different-graphics-api">5. Try a different graphics API</h3>
+<p>If only one game crashes, switch it between DirectX 11, DirectX 12 and Vulkan if it offers them, and verify its files in your launcher. A crash in one game only is more often a game or driver bug than a hardware fault.</p>
+<h2 id="about-the-tdrdelay-registry-tweak">About the TdrDelay registry tweak</h2>
+<p>You'll see advice to raise <code>TdrDelay</code> under <code>HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers</code>, giving the GPU longer before Windows resets it. This can help with long compute or rendering jobs that legitimately keep the GPU busy, but for games it usually just turns a recoverable black flash into a longer freeze. Treat it as a diagnostic step, not a fix, and remove it if it doesn't help.</p>
+<h2 id="did-it-start-after-a-change">Did it start after a change?</h2>
+<p>TDRs that start suddenly very often follow a change: a new driver, a Windows update, a BIOS update, a new tuning profile. Reliability Monitor (<code>perfmon /rel</code>) shows them on a timeline next to updates. <a href="../find-what-changed-windows/index.html">Find what changed</a> walks through rolling back a driver or update.</p>
+<p>PC Health's Crashes page groups bursts of GPU recoveries into single incidents and explains what to try for each. Its <em>What changed?</em> timeline flags the driver or update that came right before the recoveries started.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Troubleshooting" data-text="kernel-power event 41: why your pc restarts without a blue screen your pc switched off or restarted with no blue screen, and event viewer shows kernel-power 41. here is what the event really means and how to narrow down the cause." href="../../blog/kernel-power-41/index.html"><span class="cat">Troubleshooting</span><h2>Kernel-Power Event 41: why your PC restarts without a blue screen</h2><p>Your PC switched off or restarted with no blue screen, and Event Viewer shows Kernel-Power 41. Here is what the event really means and how to narrow down the cause.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Known issues" data-text="intel 13th and 14th gen crashes: how to check you have the microcode fix raptor lake desktop cpus can become unstable and crash games. here is which chips are affected, how to check your microcode in 30 seconds, and what to do if the fix came too late." href="../../blog/intel-13th-14th-gen-crashes/index.html"><span class="cat">Known issues</span><h2>Intel 13th and 14th gen crashes: how to check you have the microcode fix</h2><p>Raptor Lake desktop CPUs can become unstable and crash games. Here is which chips are affected, how to check your microcode in 30 seconds, and what to do if the fix came too late.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Deep dives" data-text="dpc latency explained: the hidden cause of mouse jitter, audio crackle and micro-stutter when a driver holds a cpu core too long, audio crackles, the mouse skips and games hitch. here is how dpc latency works, how to find the driver responsible, and what fixes it." href="../../blog/dpc-latency/index.html"><span class="cat">Deep dives</span><h2>DPC latency explained: the hidden cause of mouse jitter, audio crackle and micro-stutter</h2><p>When a driver holds a CPU core too long, audio crackles, the mouse skips and games hitch. Here is how DPC latency works, how to find the driver responsible, and what fixes it.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-windows-is-doing">What Windows is doing</a></li><li><a href="#causes-roughly-from-most-to-least-common">Causes, roughly from most to least common</a></li><li><a href="#fixes-in-the-order-worth-trying">Fixes, in the order worth trying</a></li><li><a href="#about-the-tdrdelay-registry-tweak">About the TdrDelay registry tweak</a></li><li><a href="#did-it-start-after-a-change">Did it start after a change?</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

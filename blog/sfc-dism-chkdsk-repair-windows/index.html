@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFC, DISM and CHKDSK: repair Windows properly | PC Health</title>
+<meta name="description" content="The exact SFC, DISM and CHKDSK commands, the order to run them in, how to read CBS.log, why chkdsk /r is mostly pointless on SSDs, and what they can&#39;t fix.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/sfc-dism-chkdsk-repair-windows/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="SFC, DISM and CHKDSK: repair Windows properly | PC Health">
+<meta property="og:description" content="The exact SFC, DISM and CHKDSK commands, the order to run them in, how to read CBS.log, why chkdsk /r is mostly pointless on SSDs, and what they can&#39;t fix.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/sfc-dism-chkdsk-repair-windows/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"SFC, DISM and CHKDSK: how to repair Windows (and when it actually helps)","description":"The exact SFC, DISM and CHKDSK commands, the order to run them in, how to read CBS.log, why chkdsk /r is mostly pointless on SSDs, and what they can't fix.","articleSection":"Troubleshooting","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/sfc-dism-chkdsk-repair-windows/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"SFC, DISM and CHKDSK: how to repair Windows (and when it actually helps)","item":"https://trisdenc.github.io/pc-health/blog/sfc-dism-chkdsk-repair-windows/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Troubleshooting</p>
+  <header class="arthead">
+    <h1>SFC, DISM and CHKDSK: how to repair Windows (and when it actually helps)</h1>
+    <p class="lead">The exact SFC, DISM and CHKDSK commands, the order to run them in, how to read CBS.log, why chkdsk /r is mostly pointless on SSDs, and what they can&#39;t fix.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 5 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>A Windows feature has stopped working, Settings crashes when you open it, updates keep failing, or a forum reply simply says &quot;run sfc /scannow&quot;. These three built-in tools can repair real damage to Windows, but each one repairs something different, and running them in the wrong order wastes time.</p>
+<h2 id="what-each-tool-repairs">What each tool repairs</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it checks</th>
+<th>Repairs from</th>
+<th>Typical time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DISM /RestoreHealth</code></td>
+<td>The component store (<code>C:\Windows\WinSxS</code>), Windows' master copy of its own files</td>
+<td>Windows Update, or install media you point it at</td>
+<td>About 5–20 minutes</td>
+</tr>
+<tr>
+<td><code>sfc /scannow</code></td>
+<td>Protected Windows system files in use</td>
+<td>The component store</td>
+<td>About 5–15 minutes</td>
+</tr>
+<tr>
+<td><code>chkdsk</code></td>
+<td>The NTFS file system: its directory and allocation records</td>
+<td>The file system's own structures</td>
+<td>Seconds to hours, depending on switches</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of them touch your documents, installed programs or settings.</p>
+<h2 id="run-dism-first-then-sfc">Run DISM first, then SFC</h2>
+<p>Open an administrator terminal: <strong>right-click Start → Terminal (Admin)</strong>. Then:</p>
+<pre><code class="language-powershell">DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+</code></pre>
+<p>The order matters. SFC replaces damaged system files with good copies from the component store. If the store itself is damaged, SFC has nothing good to copy and reports that it couldn't fix some files. DISM repairs the store first, downloading clean components from Windows Update, so that SFC can then do its job.</p>
+<p>DISM's progress bar can sit on the same percentage for many minutes. That's normal; let it finish. If SFC reports repairs, restart. If it says it couldn't fix everything, restart and run both commands again before going further.</p>
+<p>DISM has two lighter modes. <code>/CheckHealth</code> only reports whether corruption has already been recorded, in seconds. <code>/ScanHealth</code> does a full scan but repairs nothing. For an actual fix, <code>/RestoreHealth</code> is the one you want.</p>
+<h2 id="when-dism-cant-download-repair-files">When DISM can't download repair files</h2>
+<p>Error <code>0x800f081f</code> (<em>the source files could not be found</em>) means DISM couldn't get clean components from Windows Update. Give it a local source instead: download a Windows ISO of the same version, double-click it to mount it, and find the image index that matches your edition:</p>
+<pre><code class="language-powershell">DISM /Get-WimInfo /WimFile:E:\sources\install.wim
+DISM /Online /Cleanup-Image /RestoreHealth /Source:wim:E:\sources\install.wim:6 /LimitAccess
+</code></pre>
+<p>Replace <code>E:</code> with the mounted drive letter and <code>6</code> with your edition's index. If the ISO contains <code>install.esd</code> instead, use <code>/WimFile:E:\sources\install.esd</code> and <code>/Source:esd:E:\sources\install.esd:6</code>. The ISO should be the same Windows version as the installed one, or DISM won't find matching components.</p>
+<h2 id="reading-the-results">Reading the results</h2>
+<p>SFC ends with one of four messages:</p>
+<ul>
+<li><em>Windows Resource Protection did not find any integrity violations.</em> System files are fine; look elsewhere.</li>
+<li><em>…found corrupt files and successfully repaired them.</em> Restart and see if the problem is gone.</li>
+<li><em>…found corrupt files but was unable to fix some of them.</em> Run DISM, then SFC again, and read the log.</li>
+<li><em>…could not perform the requested operation.</em> Often a pending restart. Restart and try again, or run it from Safe Mode.</li>
+</ul>
+<p>The details go to <code>C:\Windows\Logs\CBS\CBS.log</code>. SFC's lines are tagged <code>[SR]</code>, so filter for them:</p>
+<pre><code class="language-powershell">Select-String -Path &quot;$env:windir\Logs\CBS\CBS.log&quot; -Pattern '\[SR\].*(Cannot repair|Repair)'
+</code></pre>
+<p>The file names tell you which component is affected. Read it soon after the scan: CBS.log is archived and compressed when it grows large. DISM writes its own log to <code>C:\Windows\Logs\DISM\dism.log</code>.</p>
+<h2 id="chkdsk-scan-spotfix-f-and-r">CHKDSK: /scan, /spotfix, /f and /r</h2>
+<pre><code class="language-powershell">chkdsk C: /scan      # online check, Windows keeps running
+chkdsk C: /spotfix   # fixes only what /scan found, briefly, at the next restart
+chkdsk C: /f         # full file system repair; on C: it runs at the next restart
+chkdsk C: /r         # /f plus a read of every sector to find bad ones
+</code></pre>
+<p>Start with <code>/scan</code>. It checks the file system without taking the drive offline. If it finds problems, <code>/spotfix</code> or <code>/f</code> repair them. On the system drive both need a restart, because the volume can't be locked while Windows runs from it. <code>fsutil dirty query C:</code> tells you whether Windows has already flagged the volume as needing a check.</p>
+<p>The results of a check that ran during startup are in <strong>Event Viewer → Windows Logs → Application</strong>, source <strong>Wininit</strong>, event ID 1001.</p>
+<h3 id="why-r-is-mostly-pointless-on-ssds">Why /r is mostly pointless on SSDs</h3>
+<p><code>/r</code> exists for hard drives: it reads the whole surface to find sectors that have gone bad and moves data away from them. On a hard drive that can take hours. An SSD manages failing blocks itself, inside its controller, and retires them before Windows ever sees them. Running <code>/r</code> on an SSD mostly spends time reading every block. If an SSD is actually returning read errors, the answer is a backup and a look at its SMART data, covered in <a href="../check-ssd-health-windows/index.html">how to check SSD health</a>.</p>
+<h2 id="what-these-tools-cant-fix">What these tools can't fix</h2>
+<ul>
+<li><strong>Third-party drivers and apps.</strong> SFC only checks Windows' own protected files. A bad graphics or network driver is untouched.</li>
+<li><strong>Hardware faults.</strong> If SFC finds new corruption every week, something is damaging files: test the RAM with <code>mdsched.exe</code> and check the drive. Blue screens that persist after a clean SFC point the same way; see <a href="../blue-screen-stop-codes/index.html">blue screen stop codes</a>.</li>
+<li><strong>Settings, registry and user profile problems</strong>, and malware.</li>
+<li><strong>Your own files.</strong> CHKDSK can repair the file system around a damaged file; it can't restore its contents.</li>
+</ul>
+<p>If Windows is still broken after a clean DISM and SFC run, the next step is a repair install, which reinstalls Windows while keeping your files and apps. Recent Windows 11 versions offer it under <strong>Settings → System → Recovery → Fix problems using Windows Update</strong>; on any version, running <code>setup.exe</code> from a mounted ISO and choosing to keep files and apps does the same.</p>
+<h2 id="how-pc-health-helps">How PC Health helps</h2>
+<p>PC Health's Fix &amp; repair page runs DISM RestoreHealth followed by <code>sfc /scannow</code> in the right order, with live output, so you can see exactly what each step reports. It can scan every NTFS drive with <code>chkdsk /scan</code> without changing anything, schedule <code>chkdsk /f</code> for the next restart, re-trim SSDs, and create a System Restore point before you make changes.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Troubleshooting" data-text="blue screen stop codes: how to find out what caused the crash a blue screen names a stop code, but rarely the cause. here is where windows keeps crash dumps, what common stop codes point to, and how to read the pattern." href="../../blog/blue-screen-stop-codes/index.html"><span class="cat">Troubleshooting</span><h2>Blue screen stop codes: how to find out what caused the crash</h2><p>A blue screen names a stop code, but rarely the cause. Here is where Windows keeps crash dumps, what common stop codes point to, and how to read the pattern.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a><a class="post" data-cat="Deep dives" data-text="event viewer errors explained: which ones matter and which to ignore a healthy pc logs hundreds of errors. which event viewer errors are harmless noise, which point to real hardware or driver faults, and how to filter them." href="../../blog/event-viewer-errors-explained/index.html"><span class="cat">Deep dives</span><h2>Event Viewer errors explained: which ones matter and which to ignore</h2><p>A healthy PC logs hundreds of errors. Which Event Viewer errors are harmless noise, which point to real hardware or driver faults, and how to filter them.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="how to check ssd health in windows 11, and which numbers actually matter windows can show your ssd&#39;s health without any extra software. here is where to find it, what wear, spare and error counts mean, and when to replace the drive." href="../../blog/check-ssd-health-windows/index.html"><span class="cat">Troubleshooting</span><h2>How to check SSD health in Windows 11, and which numbers actually matter</h2><p>Windows can show your SSD&#39;s health without any extra software. Here is where to find it, what wear, spare and error counts mean, and when to replace the drive.</p><span class="meta">1 December 2026 &middot; 3 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-each-tool-repairs">What each tool repairs</a></li><li><a href="#run-dism-first-then-sfc">Run DISM first, then SFC</a></li><li><a href="#when-dism-cant-download-repair-files">When DISM can't download repair files</a></li><li><a href="#reading-the-results">Reading the results</a></li><li><a href="#chkdsk-scan-spotfix-f-and-r">CHKDSK: /scan, /spotfix, /f and /r</a></li><li><a href="#what-these-tools-cant-fix">What these tools can't fix</a></li><li><a href="#how-pc-health-helps">How PC Health helps</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

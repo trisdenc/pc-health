@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check SSD health in Windows 11 | PC Health</title>
+<meta name="description" content="Windows can show your SSD&#39;s health without any extra software. Here is where to find it, what wear, spare and error counts mean, and when to replace the drive.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/check-ssd-health-windows/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="How to check SSD health in Windows 11 | PC Health">
+<meta property="og:description" content="Windows can show your SSD&#39;s health without any extra software. Here is where to find it, what wear, spare and error counts mean, and when to replace the drive.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/check-ssd-health-windows/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to check SSD health in Windows 11, and which numbers actually matter","description":"Windows can show your SSD's health without any extra software. Here is where to find it, what wear, spare and error counts mean, and when to replace the drive.","articleSection":"Troubleshooting","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/check-ssd-health-windows/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"How to check SSD health in Windows 11, and which numbers actually matter","item":"https://trisdenc.github.io/pc-health/blog/check-ssd-health-windows/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Troubleshooting</p>
+  <header class="arthead">
+    <h1>How to check SSD health in Windows 11, and which numbers actually matter</h1>
+    <p class="lead">Windows can show your SSD&#39;s health without any extra software. Here is where to find it, what wear, spare and error counts mean, and when to replace the drive.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 3 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>SSDs don't usually die with grinding noises the way hard drives did. They wear out gradually, and the drive keeps count. Here's how to read those counts in Windows 11, and which ones should actually worry you.</p>
+<h2 id="the-quick-check-built-into-windows">The quick check built into Windows</h2>
+<p>For NVMe drives, Windows 11 (and Windows 10 since version 2004) has a health page:</p>
+<ol>
+<li>Open <strong>Settings → System → Storage → Advanced storage settings → Disks &amp; volumes</strong>.</li>
+<li>Select the drive and choose <strong>Properties</strong>.</li>
+<li>Look under <strong>Drive health</strong>: estimated remaining life, available spare and temperature.</li>
+</ol>
+<p>Windows also shows a notification if a drive reports it's at risk. This page only works for NVMe drives. For SATA SSDs, use one of the methods below.</p>
+<h2 id="the-detailed-check-with-powershell">The detailed check with PowerShell</h2>
+<p>Open PowerShell <strong>as administrator</strong> and run:</p>
+<pre><code class="language-powershell">Get-PhysicalDisk | Get-StorageReliabilityCounter |
+  Select-Object DeviceId, Wear, Temperature, TemperatureMax,
+                ReadErrorsUncorrected, WriteErrorsTotal, PowerOnHours
+</code></pre>
+<p><code>Wear</code> is the percentage of rated endurance used. Match <code>DeviceId</code> to a drive with <code>Get-PhysicalDisk</code>. Some drives, particularly SATA ones behind certain controllers, leave fields blank. In that case use the drive maker's tool.</p>
+<h2 id="what-the-numbers-mean">What the numbers mean</h2>
+<p>NVMe drives report a standard set of health values (S.M.A.R.T.). These are the ones that matter:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Healthy</th>
+<th>Worry when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Critical warning</strong></td>
+<td>0</td>
+<td>Anything other than 0. The drive itself is reporting a problem.</td>
+</tr>
+<tr>
+<td><strong>Media and data integrity errors</strong></td>
+<td>0</td>
+<td>It's above 0 and <strong>rising</strong>. These are errors the drive couldn't correct.</td>
+</tr>
+<tr>
+<td><strong>Available spare</strong></td>
+<td>100% or close to it</td>
+<td>It falls toward the <em>available spare threshold</em> (often 10%).</td>
+</tr>
+<tr>
+<td><strong>Percentage used</strong></td>
+<td>Rising slowly over years</td>
+<td>It passes 100%, meaning you're beyond the rated endurance. Many drives keep working, but back up and plan a replacement.</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td>Below ~70 °C under load</td>
+<td>It regularly hits the 70–80 °C range, where many drives slow themselves down.</td>
+</tr>
+<tr>
+<td><strong>Data written</strong></td>
+<td>Below the drive's TBW rating</td>
+<td>You're approaching the rated TBW (terabytes written) on the spec sheet.</td>
+</tr>
+<tr>
+<td><strong>Unsafe shutdowns</strong></td>
+<td>Any number</td>
+<td>Only a record of power cuts, not damage in itself. If it rises fast, read <a href="../kernel-power-41/index.html">Kernel-Power 41</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>NVMe reports data written in &quot;data units&quot; of 512,000 bytes. Tools convert this to TB for you.</p>
+<p>For <strong>SATA SSDs</strong>, the attribute names vary by maker. The ones to watch are <em>Reallocated sector count</em>, <em>Reported uncorrectable errors</em>, <em>Wear leveling count</em> or <em>Media wearout indicator</em>, and <em>UDMA CRC error count</em>. A rising CRC count usually means a bad SATA <strong>cable</strong>, not a bad drive.</p>
+<h2 id="how-long-will-it-last">How long will it last?</h2>
+<p>Probably longer than you think. Consumer drives carry endurance ratings of hundreds of terabytes written, and a typical gaming PC writes perhaps 10–30 TB a year. At 15% wear after three years, a drive has decades of writes left at the same rate.</p>
+<p>The number that really answers the question is the <strong>trend</strong>: how much wear per month, and whether errors are appearing. One snapshot can't tell you that; a history can.</p>
+<h2 id="when-to-replace-the-drive">When to replace the drive</h2>
+<ul>
+<li><strong>Back up now</strong> if media errors are rising, available spare is dropping, or there's a critical warning. These mean the flash is failing, not just ageing.</li>
+<li><strong>Check the cause first</strong> if the drive is slow rather than failing: <a href="../100-percent-disk-usage/index.html">100% disk usage</a> and <a href="../free-up-disk-space-safely/index.html">freeing up disk space safely</a>.</li>
+<li><strong>Plan a replacement</strong> if percentage used is past 90–100%, or reallocated sectors on a SATA drive keep climbing.</li>
+<li><strong>Don't panic</strong> about wear in the 10–50% range on its own, or about unsafe shutdown counts.</li>
+</ul>
+<h2 id="other-tools">Other tools</h2>
+<ul>
+<li><strong>CrystalDiskInfo</strong> (free) shows all S.M.A.R.T. values for NVMe and SATA drives.</li>
+<li>The maker's own tool (Samsung Magician, WD Dashboard, Crucial Storage Executive and others) also installs <strong>firmware updates</strong>, which sometimes fix performance or reliability bugs.</li>
+</ul>
+<h2 id="tracking-it-over-time">Tracking it over time</h2>
+<p>PC Health's <em>GPU &amp; drives</em> page reads each drive's health values every time it runs and keeps a history, so you can see wear and errors trend over months. It estimates how much of the rated endurance is left at your actual write rate, and flags new errors or overheating on the Overview page as soon as they appear.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Troubleshooting" data-text="kernel-power event 41: why your pc restarts without a blue screen your pc switched off or restarted with no blue screen, and event viewer shows kernel-power 41. here is what the event really means and how to narrow down the cause." href="../../blog/kernel-power-41/index.html"><span class="cat">Troubleshooting</span><h2>Kernel-Power Event 41: why your PC restarts without a blue screen</h2><p>Your PC switched off or restarted with no blue screen, and Event Viewer shows Kernel-Power 41. Here is what the event really means and how to narrow down the cause.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="why your games stutter on windows 11, and how to find the cause high fps but the game still hitches? stutter is a frame-time problem, not an fps problem. here is how to measure it and track down the eight usual causes." href="../../blog/game-stutter-windows-11/index.html"><span class="cat">Troubleshooting</span><h2>Why your games stutter on Windows 11, and how to find the cause</h2><p>High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.</p><span class="meta">1 December 2026 &middot; 6 min read</span></a><a class="post" data-cat="Known issues" data-text="intel 13th and 14th gen crashes: how to check you have the microcode fix raptor lake desktop cpus can become unstable and crash games. here is which chips are affected, how to check your microcode in 30 seconds, and what to do if the fix came too late." href="../../blog/intel-13th-14th-gen-crashes/index.html"><span class="cat">Known issues</span><h2>Intel 13th and 14th gen crashes: how to check you have the microcode fix</h2><p>Raptor Lake desktop CPUs can become unstable and crash games. Here is which chips are affected, how to check your microcode in 30 seconds, and what to do if the fix came too late.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#the-quick-check-built-into-windows">The quick check built into Windows</a></li><li><a href="#the-detailed-check-with-powershell">The detailed check with PowerShell</a></li><li><a href="#what-the-numbers-mean">What the numbers mean</a></li><li><a href="#how-long-will-it-last">How long will it last?</a></li><li><a href="#when-to-replace-the-drive">When to replace the drive</a></li><li><a href="#other-tools">Other tools</a></li><li><a href="#tracking-it-over-time">Tracking it over time</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

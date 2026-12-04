@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100% disk usage in Task Manager: causes, fixes | PC Health</title>
+<meta name="description" content="Task Manager shows your disk at 100% and everything is slow. What active time measures, how to find the process responsible, and when the drive is at fault.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/100-percent-disk-usage/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="100% disk usage in Task Manager: causes, fixes | PC Health">
+<meta property="og:description" content="Task Manager shows your disk at 100% and everything is slow. What active time measures, how to find the process responsible, and when the drive is at fault.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/100-percent-disk-usage/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"100% disk usage in Task Manager: what it means and how to fix it","description":"Task Manager shows your disk at 100% and everything is slow. What active time measures, how to find the process responsible, and when the drive is at fault.","articleSection":"Troubleshooting","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/100-percent-disk-usage/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"100% disk usage in Task Manager: what it means and how to fix it","item":"https://trisdenc.github.io/pc-health/blog/100-percent-disk-usage/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Troubleshooting</p>
+  <header class="arthead">
+    <h1>100% disk usage in Task Manager: what it means and how to fix it</h1>
+    <p class="lead">Task Manager shows your disk at 100% and everything is slow. What active time measures, how to find the process responsible, and when the drive is at fault.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 5 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>The PC takes ages to respond, the Start menu hangs, apps open in slow motion, and Task Manager shows <strong>Disk 100%</strong>. Sometimes it settles after a few minutes; sometimes it never does.</p>
+<p>100% disk isn't an error in itself. It means the drive is busy all the time. The questions are <em>who</em> is keeping it busy, and whether the drive is coping.</p>
+<h2 id="what-active-time-means">What &quot;active time&quot; means</h2>
+<p>The Disk percentage in Task Manager is <strong>active time</strong>: the share of time the drive had at least one request waiting or in progress. It's not a percentage of the drive's maximum speed. A hard drive can show 100% while moving only a few MB/s, because it spends most of its time moving the read head between scattered files.</p>
+<p>The more telling number is <strong>Average response time</strong> under <strong>Task Manager → Performance → Disk</strong>. On a healthy SSD it's usually around a millisecond or less. A hard drive under load can show tens of milliseconds. Hundreds of milliseconds, or whole seconds, while transferring very little means the drive is struggling.</p>
+<h2 id="find-the-process">Find the process</h2>
+<ul>
+<li><strong>Task Manager → Processes</strong>, click the <strong>Disk</strong> column header to sort by it. Many Windows services run inside <code>svchost.exe</code> and show up as <em>Service Host: SysMain</em>, <em>Service Host: Windows Update</em> and so on.</li>
+<li><strong>Resource Monitor</strong> (<code>resmon</code>) → <strong>Disk</strong> tab is more precise. <em>Processes with Disk Activity</em> shows read and write rates per process, and <em>Disk Activity</em> lists the actual files being read or written. The file names usually make the cause obvious: a search index database, a game folder, <code>pagefile.sys</code>.</li>
+</ul>
+<h2 id="the-usual-causes">The usual causes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you see at the top</th>
+<th>What it is</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service Host: Windows Update, Windows Modules Installer Worker (<code>TiWorker.exe</code>)</td>
+<td>Downloading or installing updates</td>
+<td>Let it finish, then restart if Windows asks</td>
+</tr>
+<tr>
+<td>Microsoft Windows Search Indexer</td>
+<td>Indexing after many new files, or rebuilding the index</td>
+<td>Let it finish; exclude huge folders in <strong>Settings → Privacy &amp; security → Searching Windows</strong></td>
+</tr>
+<tr>
+<td>Antimalware Service Executable (<code>MsMpEng.exe</code>)</td>
+<td>A Defender scan, or scanning files as they're written</td>
+<td>Let it finish. Don't turn Defender off</td>
+</tr>
+<tr>
+<td>Service Host: SysMain</td>
+<td>Preloads apps you use often into memory</td>
+<td>Mostly a hard drive issue; see below</td>
+</tr>
+<tr>
+<td>System, with <code>pagefile.sys</code> busy</td>
+<td>Paging because RAM is full</td>
+<td>Close programs or add RAM; see <a href="../high-memory-usage-windows-11/index.html">high RAM usage</a></td>
+</tr>
+<tr>
+<td>Steam, Epic, Battle.net or a game</td>
+<td>Installing, updating, verifying files or building shader caches</td>
+<td>Wait, or pause the download</td>
+</tr>
+<tr>
+<td>Service Host: Delivery Optimization</td>
+<td>Downloading or sharing update pieces</td>
+<td>Limit it in <strong>Settings → Windows Update → Advanced options → Delivery Optimization</strong></td>
+</tr>
+<tr>
+<td>Nothing much, but response times are huge</td>
+<td>The drive itself</td>
+<td>Check its health (below)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Many of these run right after boot, at the same time. On a fast SSD you barely notice. On a hard drive they pile up.</p>
+<h2 id="hard-drive-or-ssd">Hard drive or SSD?</h2>
+<p>Check which kind of drive Windows is on:</p>
+<pre><code class="language-powershell">Get-PhysicalDisk | Select-Object FriendlyName, MediaType, BusType, HealthStatus
+</code></pre>
+<p><strong>On a hard drive</strong>, 100% for the first several minutes after boot is common and not a fault. A mechanical drive manages only on the order of a hundred random reads and writes per second, while updates, indexing, antivirus and startup apps all want the disk at once. Stopping SysMain can help a little on a hard drive system disk:</p>
+<pre><code class="language-powershell">Stop-Service SysMain
+Set-Service SysMain -StartupType Disabled
+</code></pre>
+<p>The real fix is moving Windows to an SSD, which is usually the biggest improvement an older PC can get.</p>
+<p><strong>On an SSD</strong>, long stretches at 100% with high response times are not normal. Likely reasons:</p>
+<ul>
+<li>The drive is <strong>nearly full</strong>, which slows writes on most SSDs. See <a href="../free-up-disk-space-safely/index.html">how to free up disk space safely</a>.</li>
+<li>It's <strong>overheating</strong> and throttling, common with NVMe drives that have no heatsink in a warm case or laptop.</li>
+<li>A long write has exhausted the fast cache of a budget drive, and it has dropped to its much slower native speed.</li>
+<li>The drive or its firmware is <strong>failing</strong>.</li>
+</ul>
+<h2 id="is-the-drive-failing">Is the drive failing?</h2>
+<p>Look for storage errors in the System log. Event 7 from <em>disk</em> is a bad block, event 153 is an I/O operation that had to be retried, and event 129 from the storage driver (<code>stornvme</code>, <code>storahci</code>) is a reset because the drive stopped responding:</p>
+<pre><code class="language-powershell">Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='disk','stornvme','storahci'; Id=7,129,153} -MaxEvents 20 -ErrorAction SilentlyContinue |
+  Format-Table TimeCreated, ProviderName, Id, Message -Wrap
+</code></pre>
+<p>Any of these, especially repeating, means you should back up now and check the drive's SMART data. <a href="../check-ssd-health-windows/index.html">How to check SSD health</a> explains what the values mean. Also check the SATA or power cable on desktop drives, because a loose cable produces the same events.</p>
+<h2 id="what-not-to-do">What not to do</h2>
+<ul>
+<li><strong>Don't disable the page file.</strong> It makes out-of-memory crashes more likely and doesn't reduce disk activity in any useful way.</li>
+<li><strong>Don't permanently disable Windows Search or Defender.</strong> Indexing and scans finish; turning them off trades a temporary slowdown for broken search or no malware protection.</li>
+<li><strong>Don't run <code>chkdsk /r</code> on an SSD hoping it speeds things up.</strong> Its surface scan reads every block, which an SSD's own error handling makes redundant, and high disk usage isn't a file-system problem anyway.</li>
+</ul>
+<h2 id="how-pc-health-helps">How PC Health helps</h2>
+<p>PC Health's Processes page shows disk activity and hard page faults for every process, so you can tell a busy program from paging at a glance. Its audit flags storage errors in the event log, hard drives used for Windows or games, and nearly full drives. The Drive health page keeps a SMART history for NVMe and SATA drives (wear, errors and temperature), so you can see whether error counters are growing.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Troubleshooting" data-text="how to check ssd health in windows 11, and which numbers actually matter windows can show your ssd&#39;s health without any extra software. here is where to find it, what wear, spare and error counts mean, and when to replace the drive." href="../../blog/check-ssd-health-windows/index.html"><span class="cat">Troubleshooting</span><h2>How to check SSD health in Windows 11, and which numbers actually matter</h2><p>Windows can show your SSD&#39;s health without any extra software. Here is where to find it, what wear, spare and error counts mean, and when to replace the drive.</p><span class="meta">1 December 2026 &middot; 3 min read</span></a><a class="post" data-cat="Deep dives" data-text="why is my ram usage so high? in use, standby, compressed and commit explained task manager shows most of your ram in use with almost nothing free. usually that&#39;s by design. how to read the numbers and spot when memory is a real problem." href="../../blog/high-memory-usage-windows-11/index.html"><span class="cat">Deep dives</span><h2>Why is my RAM usage so high? In use, standby, compressed and commit explained</h2><p>Task Manager shows most of your RAM in use with almost nothing free. Usually that&#39;s by design. How to read the numbers and spot when memory is a real problem.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="how to free up disk space on windows 11 safely (and what never to delete) drive c is almost full. what you can safely delete on windows 11, what you must never remove by hand, and why a nearly full ssd gets slower as well as tighter." href="../../blog/free-up-disk-space-safely/index.html"><span class="cat">Troubleshooting</span><h2>How to free up disk space on Windows 11 safely (and what never to delete)</h2><p>Drive C is almost full. What you can safely delete on Windows 11, what you must never remove by hand, and why a nearly full SSD gets slower as well as tighter.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-active-time-means">What &quot;active time&quot; means</a></li><li><a href="#find-the-process">Find the process</a></li><li><a href="#the-usual-causes">The usual causes</a></li><li><a href="#hard-drive-or-ssd">Hard drive or SSD?</a></li><li><a href="#is-the-drive-failing">Is the drive failing?</a></li><li><a href="#what-not-to-do">What not to do</a></li><li><a href="#how-pc-health-helps">How PC Health helps</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

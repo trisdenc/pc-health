@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check if your GPU runs at PCIe x16 | PC Health</title>
+<meta name="description" content="GPU-Z says x8, x4 or PCIe 1.1? How to check your graphics card&#39;s PCIe link width and generation properly, why it drops at idle, and what causes a slow link.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/gpu-pcie-link-speed/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="Check if your GPU runs at PCIe x16 | PC Health">
+<meta property="og:description" content="GPU-Z says x8, x4 or PCIe 1.1? How to check your graphics card&#39;s PCIe link width and generation properly, why it drops at idle, and what causes a slow link.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/gpu-pcie-link-speed/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Is your graphics card running at x16? How to check the PCIe link","description":"GPU-Z says x8, x4 or PCIe 1.1? How to check your graphics card's PCIe link width and generation properly, why it drops at idle, and what causes a slow link.","articleSection":"Troubleshooting","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/gpu-pcie-link-speed/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"Is your graphics card running at x16? How to check the PCIe link","item":"https://trisdenc.github.io/pc-health/blog/gpu-pcie-link-speed/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Troubleshooting</p>
+  <header class="arthead">
+    <h1>Is your graphics card running at x16? How to check the PCIe link</h1>
+    <p class="lead">GPU-Z says x8, x4 or PCIe 1.1? How to check your graphics card&#39;s PCIe link width and generation properly, why it drops at idle, and what causes a slow link.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 5 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>You opened GPU-Z and the <strong>Bus Interface</strong> line says something like <code>PCIe x16 4.0 @ x16 1.1</code>, or worse, <code>@ x8</code> or <code>@ x4</code>. Either the graphics card is talking to the CPU over a slower connection than it should, or it's just saving power at the desktop. Telling them apart takes a minute.</p>
+<h2 id="width-and-generation-the-two-numbers-that-matter">Width and generation: the two numbers that matter</h2>
+<p>A PCIe link has a <strong>width</strong>, the number of lanes (x16, x8, x4), and a <strong>generation</strong>, how fast each lane runs (Gen 3, 4, 5). Each generation roughly doubles the speed per lane, so bandwidth is width times per-lane speed.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>Per lane, each direction</th>
+<th>x4</th>
+<th>x8</th>
+<th>x16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCIe 3.0</td>
+<td>about 1 GB/s</td>
+<td>about 4 GB/s</td>
+<td>about 8 GB/s</td>
+<td>about 16 GB/s</td>
+</tr>
+<tr>
+<td>PCIe 4.0</td>
+<td>about 2 GB/s</td>
+<td>about 8 GB/s</td>
+<td>about 16 GB/s</td>
+<td>about 32 GB/s</td>
+</tr>
+<tr>
+<td>PCIe 5.0</td>
+<td>about 4 GB/s</td>
+<td>about 16 GB/s</td>
+<td>about 32 GB/s</td>
+<td>about 64 GB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Gen 4 x8 link therefore has about the same bandwidth as Gen 3 x16. The link always runs at what both ends support: a Gen 4 card in a Gen 3 slot runs at Gen 3, and that's expected.</p>
+<h2 id="how-to-check-it">How to check it</h2>
+<p><strong>GPU-Z:</strong> the <strong>Bus Interface</strong> field reads <em>what the card supports @ what it's running at now</em>. Click the <strong>?</strong> button next to it and start the render test to load the card. Within a few seconds the second value should rise to match the first, or to the slot's maximum.</p>
+<p><strong>nvidia-smi</strong> (NVIDIA cards, installed with the driver). Start a game or the GPU-Z render test first, then run:</p>
+<pre><code class="language-powershell">nvidia-smi --query-gpu=pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max --format=csv
+</code></pre>
+<p>Here <em>max</em> means the highest the card and the system can both do, so a Gen 4 card in a Gen 5 slot shows 4. For the full picture, recent drivers break the link down into what the card (<strong>Device Max</strong>) and the motherboard's port (<strong>Host Max</strong>) each support:</p>
+<pre><code class="language-powershell">nvidia-smi -q | Select-String -Pattern 'GPU Link Info' -Context 0,10
+</code></pre>
+<p><strong>HWiNFO</strong> shows the same supported and current values for the graphics card in its summary window, and works for AMD and Intel cards too.</p>
+<h2 id="gen-1-at-the-desktop-is-normal">Gen 1 at the desktop is normal</h2>
+<p>Graphics cards lower their link speed when idle to save power. A Gen 4 card at the Windows desktop commonly reports Gen 1 (2.5 GT/s), then switches back to full speed as soon as it has work. That's why the check only means something under load. The width usually stays the same at idle; if the card shows a narrower width or a low generation <em>while a game is running</em>, that's worth investigating.</p>
+<h2 id="real-causes-of-x8-x4-or-a-lower-generation-under-load">Real causes of x8, x4 or a lower generation under load</h2>
+<p>In the order worth checking:</p>
+<ol>
+<li><strong>The card was built with fewer lanes.</strong> Some cards only wire up x8 or x4: the GeForce RTX 4060 and RTX 4060 Ti are x8 cards, and the Radeon RX 6500 XT is x4. The first value in GPU-Z's Bus Interface shows what the card supports. If it says x8, x8 is correct.</li>
+<li><strong>Wrong slot.</strong> On most boards only the top full-length slot has all 16 lanes from the CPU. Lower full-length slots are often x4 or less electrically, sometimes through the chipset. The motherboard manual lists each slot's wiring.</li>
+<li><strong>Lane sharing.</strong> On many boards, populating a particular M.2 slot or the second x16 slot splits the CPU's lanes and drops the graphics slot to x8. The manual's expansion-slot or bandwidth table says which combinations do this. Moving the SSD to another M.2 slot is usually the fix.</li>
+<li><strong>The card isn't fully seated.</strong> A heavy card can sag, or the slot latch may not have clicked. Some lanes then fail to connect and the link comes up narrower. Power off, unplug, reseat the card until the latch clicks, and support it if it sags.</li>
+<li><strong>Dirty or damaged contacts.</strong> Clean the card's gold fingers with isopropyl alcohol and check the slot for debris.</li>
+<li><strong>Riser cable.</strong> Vertical mounts and small cases use risers. A riser rated for an older generation, or a marginal one, can force a lower link speed or cause errors.</li>
+<li><strong>BIOS settings.</strong> Check the PCIe slot speed or link mode setting is on <strong>Auto</strong>, unless you lowered it on purpose for a riser, and that slot bifurcation isn't set to split the graphics slot (x8/x8 or x4/x4/x4/x4).</li>
+<li><strong>The CPU provides fewer lanes.</strong> Some budget CPUs and APUs give the graphics slot fewer lanes, or an older generation, than the board's slot is built for. The CPU's specification page lists this.</li>
+</ol>
+<p>A link that is unreliable rather than just slow can also cause black screens and <a href="../display-driver-stopped-responding/index.html">display driver resets</a>, and may log corrected PCI Express errors from WHEA-Logger: see <a href="../whea-logger-hardware-errors/index.html">WHEA-Logger hardware errors</a>. If a riser is involved, setting the slot to the riser's rated generation in the BIOS is the usual cure.</p>
+<h2 id="how-much-it-actually-matters">How much it actually matters</h2>
+<p>It depends on the card, the game and, above all, video memory. While everything fits in VRAM, a game doesn't push much data across PCIe, so one step down (x16 to x8, or Gen 4 to Gen 3) usually makes little difference. The penalty grows as the link gets narrower, on older generations, and once the game runs out of VRAM, because textures then stream over PCIe constantly. Cards that are x8 or x4 by design and have little VRAM are the most sensitive, especially in an older PCIe 3.0 board. How to tell when VRAM is full is covered in <a href="../gpu-throttling-power-limit/index.html">is your graphics card throttling?</a></p>
+<p>Even when the difference is small, an x16 card running at x8 under load usually points to a slot, seating, lane-sharing or riser issue that's easy to fix.</p>
+<h2 id="how-pc-health-helps">How PC Health helps</h2>
+<p>PC Health's <strong>GPU &amp; drives</strong> page shows the PCIe link alongside the card's maximum. On NVIDIA cards it reads the link live, every second, and judges it only while the GPU is under load, so Gen 1 at the desktop isn't flagged. On AMD and Intel cards it reads the link Windows set up at startup, measured at the slot (many Radeon cards have a PCIe switch on the board, and the link to that switch is the one that matters). If the card runs narrower than it supports while busy, it reports &quot;GPU is running at PCIe x8 instead of x16&quot; with the usual causes. On NVIDIA cards, if the generation sits more than one step below the maximum under load, it notes that too.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Deep dives" data-text="is your graphics card throttling? how to read the gpu&#39;s clock limit reasons power limit, thermal slowdown or hardware slowdown? how to see why your graphics card holds its clocks back, which reasons are normal, and how to fix the rest." href="../../blog/gpu-throttling-power-limit/index.html"><span class="cat">Deep dives</span><h2>Is your graphics card throttling? How to read the GPU&#39;s clock limit reasons</h2><p>Power limit, thermal slowdown or hardware slowdown? How to see why your graphics card holds its clocks back, which reasons are normal, and how to fix the rest.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="why your games stutter on windows 11, and how to find the cause high fps but the game still hitches? stutter is a frame-time problem, not an fps problem. here is how to measure it and track down the eight usual causes." href="../../blog/game-stutter-windows-11/index.html"><span class="cat">Troubleshooting</span><h2>Why your games stutter on Windows 11, and how to find the cause</h2><p>High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.</p><span class="meta">1 December 2026 &middot; 6 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="&quot;display driver stopped responding and has recovered&quot;: what it means and how to fix it the screen goes black for a second, the game crashes, and event viewer blames nvlddmkm or amdkmdag. here is how windows&#39; gpu timeout works and how to find what&#39;s really failing." href="../../blog/display-driver-stopped-responding/index.html"><span class="cat">Troubleshooting</span><h2>&quot;Display driver stopped responding and has recovered&quot;: what it means and how to fix it</h2><p>The screen goes black for a second, the game crashes, and Event Viewer blames nvlddmkm or amdkmdag. Here is how Windows&#39; GPU timeout works and how to find what&#39;s really failing.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#width-and-generation-the-two-numbers-that-matter">Width and generation: the two numbers that matter</a></li><li><a href="#how-to-check-it">How to check it</a></li><li><a href="#gen-1-at-the-desktop-is-normal">Gen 1 at the desktop is normal</a></li><li><a href="#real-causes-of-x8-x4-or-a-lower-generation-under-load">Real causes of x8, x4 or a lower generation under load</a></li><li><a href="#how-much-it-actually-matters">How much it actually matters</a></li><li><a href="#how-pc-health-helps">How PC Health helps</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

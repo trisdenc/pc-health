@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game stutter on Windows 11: how to find the cause | PC Health</title>
+<meta name="description" content="High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/game-stutter-windows-11/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="Game stutter on Windows 11: how to find the cause | PC Health">
+<meta property="og:description" content="High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/game-stutter-windows-11/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why your games stutter on Windows 11, and how to find the cause","description":"High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.","articleSection":"Troubleshooting","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/game-stutter-windows-11/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"Why your games stutter on Windows 11, and how to find the cause","item":"https://trisdenc.github.io/pc-health/blog/game-stutter-windows-11/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Troubleshooting</p>
+  <header class="arthead">
+    <h1>Why your games stutter on Windows 11, and how to find the cause</h1>
+    <p class="lead">High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 6 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>Your FPS counter says 140, yet every few seconds the game catches, freezes for a moment, then carries on. That's stutter, and an FPS counter is the wrong tool to diagnose it, because it averages one second of frames into one number. A single 80 ms frame disappears inside that average while your eyes see it clearly.</p>
+<h2 id="stutter-is-about-frame-times-not-fps">Stutter is about frame times, not FPS</h2>
+<p>At 60 FPS each frame has 16.7 ms. At 144 FPS it has 6.9 ms. A game feels smooth when frames arrive at an <strong>even</strong> pace, and it stutters when one frame takes much longer than the ones around it.</p>
+<p>That's why reviewers quote <strong>1% lows</strong> and <strong>0.1% lows</strong>: the frame rate of the slowest 1% and 0.1% of frames. A game averaging 120 FPS with 1% lows of 30 FPS will feel worse than one locked at 90. <a href="../1-percent-lows-driver-comparison/index.html">1% and 0.1% lows explained</a> covers how they're measured.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Frame time</th>
+<th>Feels like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady 7–17 ms</td>
+<td>Smooth (144 to 60 FPS)</td>
+</tr>
+<tr>
+<td>Occasional 25–35 ms</td>
+<td>A small judder you might notice in fast motion</td>
+</tr>
+<tr>
+<td>50 ms or more</td>
+<td>A visible hitch</td>
+</tr>
+<tr>
+<td>200 ms or more</td>
+<td>A freeze</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-1-measure-the-hitch">Step 1: measure the hitch</h2>
+<p>Before you change any setting, capture a frame-time graph so you can see whether a fix actually worked. Free options include Intel's open-source <strong>PresentMon</strong>, <strong>CapFrameX</strong>, and the frame-time graph in <strong>MSI Afterburner / RivaTuner</strong>.</p>
+<p>What you're looking for is the <em>pattern</em>:</p>
+<ul>
+<li><strong>Spikes on a regular rhythm</strong> (every 1 s, every 10 s) usually point to something polling in the background: a driver, an RGB or monitoring app, a sync client.</li>
+<li><strong>Spikes when you enter new areas</strong> point to shader compilation or asset streaming.</li>
+<li><strong>Spikes that get worse the longer you play</strong> point to memory running out or a component heating up.</li>
+<li><strong>Random spikes with no pattern</strong> often point to driver latency or a background app.</li>
+</ul>
+<h2 id="the-eight-usual-causes">The eight usual causes</h2>
+<h3 id="shader-compilation">1. Shader compilation</h3>
+<p>Many DirectX 12 and Vulkan games compile shaders the first time they need them. The first time you see an effect or area, the game hitches; the second time it's smooth. It also happens after every graphics-driver update, because the driver clears its shader cache.</p>
+<p><strong>Fix:</strong> let the game finish any &quot;compiling shaders&quot; step before playing, and don't routinely clear the shader cache. Faster hardware shortens these hitches but can't remove them; the fix is in the game.</p>
+<h3 id="running-out-of-ram">2. Running out of RAM</h3>
+<p>When memory is full, Windows moves data to the page file on disk. When the game needs it back, it waits on the disk, and you get a hitch. Open <strong>Resource Monitor → Memory</strong> and watch <strong>Hard Faults/sec</strong> for the game while it stutters. Sustained hard faults during gameplay mean you're short of RAM.</p>
+<p><strong>Fix:</strong> close browsers and launchers you don't need while playing, leave the page file on &quot;System managed&quot; on an SSD, and consider 32 GB if you play big open-world games with a browser open. <a href="../high-memory-usage-windows-11/index.html">Why is my RAM usage so high?</a> explains what the memory numbers mean.</p>
+<h3 id="running-out-of-video-memory-vram">3. Running out of video memory (VRAM)</h3>
+<p>The same thing happens on the graphics card. When textures don't fit in VRAM they spill into system memory over PCIe, which is far slower. In <strong>Task Manager → Performance → GPU</strong>, check whether <strong>Dedicated GPU memory</strong> sits at the card's limit.</p>
+<p><strong>Fix:</strong> drop texture quality one step. It's usually the setting with the biggest effect on stutter and the smallest effect on how the game looks.</p>
+<h3 id="background-apps-and-overlays">4. Background apps and overlays</h3>
+<p>Cloud sync clients, browsers playing video, RGB and fan-control software, hardware monitors polling sensors, and stacked overlays (Discord, Steam, GeForce, Xbox Game Bar) all compete with the game. Xbox Game Bar's <strong>Record what happened</strong> feature keeps recording in the background.</p>
+<p><strong>Fix:</strong> turn off background recording in <strong>Settings → Gaming → Captures</strong> if you don't use it, run one overlay instead of three, and pause sync clients while gaming. More in <a href="../background-apps-gaming/index.html">which background apps hurt gaming performance</a>.</p>
+<h3 id="driver-latency-dpc">5. Driver latency (DPC)</h3>
+<p>Some drivers, most often Wi-Fi, network, audio and storage drivers, briefly take over a CPU core to handle their hardware. If one holds it too long, the game's frame is late. This also causes audio crackle and mouse jitter. It has its own guide: <a href="../dpc-latency/index.html">DPC latency explained</a>.</p>
+<h3 id="thermal-or-power-throttling">6. Thermal or power throttling</h3>
+<p>A CPU or GPU that hits its temperature or power limit slows itself down. On laptops this is the most common cause of stutter that builds up over a session. For graphics cards, see <a href="../gpu-throttling-power-limit/index.html">is your graphics card throttling?</a></p>
+<p><strong>Fix:</strong> check temperatures under load. On laptops, plug in and pick the highest performance mode in the maker's app. On desktops, check that the fans spin up and the heatsinks aren't clogged with dust.</p>
+<h3 id="display-and-frame-pacing-settings">7. Display and frame pacing settings</h3>
+<ul>
+<li>Check that your monitor is actually running at its rated refresh rate in <strong>Settings → Display → Advanced display</strong>. Monitors are often left at 60 Hz: <a href="../monitor-refresh-rate-60hz/index.html">is your monitor stuck at 60 Hz?</a></li>
+<li>If you have G-Sync or FreeSync, turn it on and cap the frame rate a few FPS below the refresh rate. This removes the judder and tearing you get when frame rate and refresh rate drift apart.</li>
+<li>An uncapped frame rate that swings between 90 and 200 FPS feels less smooth than a steady cap.</li>
+</ul>
+<h3 id="slow-storage">8. Slow storage</h3>
+<p>Games that stream assets from disk stutter on hard drives. Move the game to an SSD. If it's already on one, check the drive isn't nearly full or overheating: <a href="../check-ssd-health-windows/index.html">how to check SSD health</a>.</p>
+<h2 id="windows-settings-worth-a-minute">Windows settings worth a minute</h2>
+<ul>
+<li><strong>Power mode:</strong> set <strong>Best performance</strong> in <strong>Settings → System → Power &amp; battery</strong>.</li>
+<li><strong>Game Mode:</strong> leave Windows' own Game Mode on in <strong>Settings → Gaming</strong>.</li>
+<li><strong>Hardware-accelerated GPU scheduling:</strong> in <strong>Settings → Display → Graphics → Default graphics settings</strong>. It helps some systems and hurts others, so test both ways with a frame-time graph.</li>
+<li><strong>Optimizations for windowed games:</strong> on the same page. It improves latency for games running in borderless windowed mode.</li>
+</ul>
+<h2 id="the-hard-part-is-connecting-the-hitch-to-its-cause">The hard part is connecting the hitch to its cause</h2>
+<p>A frame-time graph tells you <em>when</em> a hitch happened. It doesn't tell you <em>why</em>. To see that, you need to line up the slow frame with what the rest of the system was doing at that moment: page faults, disk reads, driver activity, a process starting.</p>
+<p>PC Health's flight recorder does exactly that. It keeps the last 90 seconds of frames and system events in memory, saves the moment automatically when a game hitches (or when you press <strong>Ctrl+Shift+F12</strong>), and names what lined up with each slow frame.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Deep dives" data-text="dpc latency explained: the hidden cause of mouse jitter, audio crackle and micro-stutter when a driver holds a cpu core too long, audio crackles, the mouse skips and games hitch. here is how dpc latency works, how to find the driver responsible, and what fixes it." href="../../blog/dpc-latency/index.html"><span class="cat">Deep dives</span><h2>DPC latency explained: the hidden cause of mouse jitter, audio crackle and micro-stutter</h2><p>When a driver holds a CPU core too long, audio crackles, the mouse skips and games hitch. Here is how DPC latency works, how to find the driver responsible, and what fixes it.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="&quot;display driver stopped responding and has recovered&quot;: what it means and how to fix it the screen goes black for a second, the game crashes, and event viewer blames nvlddmkm or amdkmdag. here is how windows&#39; gpu timeout works and how to find what&#39;s really failing." href="../../blog/display-driver-stopped-responding/index.html"><span class="cat">Troubleshooting</span><h2>&quot;Display driver stopped responding and has recovered&quot;: what it means and how to fix it</h2><p>The screen goes black for a second, the game crashes, and Event Viewer blames nvlddmkm or amdkmdag. Here is how Windows&#39; GPU timeout works and how to find what&#39;s really failing.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="how to check ssd health in windows 11, and which numbers actually matter windows can show your ssd&#39;s health without any extra software. here is where to find it, what wear, spare and error counts mean, and when to replace the drive." href="../../blog/check-ssd-health-windows/index.html"><span class="cat">Troubleshooting</span><h2>How to check SSD health in Windows 11, and which numbers actually matter</h2><p>Windows can show your SSD&#39;s health without any extra software. Here is where to find it, what wear, spare and error counts mean, and when to replace the drive.</p><span class="meta">1 December 2026 &middot; 3 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#stutter-is-about-frame-times-not-fps">Stutter is about frame times, not FPS</a></li><li><a href="#step-1-measure-the-hitch">Step 1: measure the hitch</a></li><li><a href="#the-eight-usual-causes">The eight usual causes</a></li><li><a href="#windows-settings-worth-a-minute">Windows settings worth a minute</a></li><li><a href="#the-hard-part-is-connecting-the-hitch-to-its-cause">The hard part is connecting the hitch to its cause</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

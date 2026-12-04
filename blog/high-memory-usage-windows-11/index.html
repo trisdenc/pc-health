@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High RAM usage on Windows 11: what&#39;s normal | PC Health</title>
+<meta name="description" content="Task Manager shows most of your RAM in use with almost nothing free. Usually that&#39;s by design. How to read the numbers and spot when memory is a real problem.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/high-memory-usage-windows-11/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="High RAM usage on Windows 11: what&#39;s normal | PC Health">
+<meta property="og:description" content="Task Manager shows most of your RAM in use with almost nothing free. Usually that&#39;s by design. How to read the numbers and spot when memory is a real problem.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/high-memory-usage-windows-11/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why is my RAM usage so high? In use, standby, compressed and commit explained","description":"Task Manager shows most of your RAM in use with almost nothing free. Usually that's by design. How to read the numbers and spot when memory is a real problem.","articleSection":"Deep dives","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/high-memory-usage-windows-11/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"Why is my RAM usage so high? In use, standby, compressed and commit explained","item":"https://trisdenc.github.io/pc-health/blog/high-memory-usage-windows-11/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Deep dives</p>
+  <header class="arthead">
+    <h1>Why is my RAM usage so high? In use, standby, compressed and commit explained</h1>
+    <p class="lead">Task Manager shows most of your RAM in use with almost nothing free. Usually that&#39;s by design. How to read the numbers and spot when memory is a real problem.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 5 min read &middot; <a href="../index.html#deep-dives">Deep dives</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>You open Task Manager with only a browser running and memory shows 70% in use, while the <em>Free</em> figure is close to zero. It looks like something is wrong. Usually it isn't: Windows deliberately fills RAM, and most of what looks &quot;used&quot; can be handed to a program the instant it asks.</p>
+<p>The trick is knowing which numbers matter. There are four: <strong>in use</strong>, <strong>standby</strong>, <strong>compressed</strong> and <strong>commit</strong>.</p>
+<h2 id="unused-ram-is-wasted-ram">Unused RAM is wasted RAM</h2>
+<p>Reading from RAM is far faster than reading from any drive, so Windows keeps recently used files and program data in memory after you've finished with them, on the <strong>standby list</strong>. The SysMain service also preloads things you use often. If a program needs memory, Windows takes it from standby straight away. Nothing has to be written back first, because standby pages are already a copy of what's on disk.</p>
+<p>So low <em>Free</em> memory is normal and healthy. What matters is <strong>Available</strong>, which is standby plus free.</p>
+<h2 id="what-the-numbers-in-task-manager-mean">What the numbers in Task Manager mean</h2>
+<p>Open <strong>Task Manager → Performance → Memory</strong> and hover over the <em>Memory composition</em> bar to see each part.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+<th>Worry when…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In use</td>
+<td>Memory held by programs, drivers and Windows that can't simply be dropped</td>
+<td>It stays close to your total RAM</td>
+</tr>
+<tr>
+<td>Compressed</td>
+<td>Shown in brackets after In use: data Windows compressed in RAM instead of writing it to disk</td>
+<td>It's large <em>and</em> you see constant hard faults</td>
+</tr>
+<tr>
+<td>Modified</td>
+<td>Changed data that must be written to disk before the memory can be reused</td>
+<td>Rarely matters</td>
+</tr>
+<tr>
+<td>Standby</td>
+<td>Cache, reusable instantly</td>
+<td>Never on its own</td>
+</tr>
+<tr>
+<td>Free</td>
+<td>Completely empty memory</td>
+<td>Never. Low is normal</td>
+</tr>
+<tr>
+<td>Available</td>
+<td>Standby plus free</td>
+<td>It stays very low while you work</td>
+</tr>
+<tr>
+<td>Committed</td>
+<td>Memory promised to programs / the commit limit</td>
+<td>It approaches the limit</td>
+</tr>
+<tr>
+<td>Paged / non-paged pool</td>
+<td>Kernel memory used by drivers</td>
+<td>It keeps growing for hours</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Cached</em> in the same window is standby plus modified.</p>
+<h2 id="compression-is-a-feature-not-a-symptom">Compression is a feature, not a symptom</h2>
+<p>Windows 10 and 11 compress memory pages that haven't been used recently instead of writing them straight to the page file. Decompressing is usually much faster than reading from a drive, so this keeps more in RAM. You can confirm it's on with:</p>
+<pre><code class="language-powershell">Get-MMAgent
+</code></pre>
+<p>Look for <code>MemoryCompression : True</code>. A few hundred MB compressed is normal. Several GB compressed on a PC that also stutters means RAM is genuinely short.</p>
+<h2 id="commit-the-number-that-can-actually-run-out">Commit: the number that can actually run out</h2>
+<p>Physical RAM can be full of cache without any harm. <strong>Commit</strong> is different. Every program reserves memory it might use, and Windows guarantees it, backed by RAM or the page file. The <strong>commit limit</strong> is RAM plus the current page file size. If commit reaches that limit and the page file can't grow, programs fail to get memory: you see <em>&quot;Your computer is low on memory&quot;</em>, apps close, and games crash with out-of-memory errors.</p>
+<p>Windows records these moments as <strong>Resource-Exhaustion-Detector event 2004</strong> in the System log, including a list of the programs that used the most. To check for them:</p>
+<pre><code class="language-powershell">Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-Resource-Exhaustion-Detector'; Id=2004} -MaxEvents 10 |
+  Format-List TimeCreated, Message
+</code></pre>
+<p>&quot;No events were found&quot; is good news.</p>
+<h2 id="when-high-memory-use-is-a-real-problem">When high memory use is a real problem</h2>
+<p>High numbers alone aren't a problem. These are:</p>
+<ul>
+<li><strong>Constant hard faults.</strong> A hard fault means Windows had to fetch data from the drive instead of RAM. In <strong>Resource Monitor</strong> (<code>resmon</code>) → <strong>Memory</strong>, the <em>Hard Faults/sec</em> column shows them per process. Bursts when an app starts are normal; a steady stream while you're simply working, together with low Available memory, means RAM is too small for what you run.</li>
+<li><strong>Low-memory warnings</strong> or event 2004 entries.</li>
+<li><strong>Stutter when switching apps</strong> or in games, with the drive busy at the same time. See <a href="../100-percent-disk-usage/index.html">100% disk usage</a> if the drive pins at 100%.</li>
+<li><strong>Committed close to the limit</strong> even after closing apps.</li>
+<li><strong>Steady growth over hours</strong> in one process or in the kernel pool. That's a leak, not caching: see <a href="../memory-leak-windows/index.html">how to find a memory leak</a>.</li>
+</ul>
+<h2 id="the-page-file-leave-it-on-system-managed">The page file: leave it on, system managed</h2>
+<p>Disabling the page file is one of the most persistent bad tips. It doesn't make anything faster. It lowers the commit limit, so programs hit &quot;out of memory&quot; sooner even when RAM looks free. Some programs expect a page file to exist, and Windows needs one to save a crash dump after a blue screen.</p>
+<p>To check it, open <strong>Settings → System → About → Advanced system settings → Performance → Settings → Advanced → Virtual memory → Change</strong>, and tick <strong>Automatically manage paging file size for all drives</strong>. Or check from PowerShell:</p>
+<pre><code class="language-powershell">Get-CimInstance Win32_ComputerSystem | Select-Object AutomaticManagedPagefile
+Get-CimInstance Win32_PageFileUsage | Select-Object Name, AllocatedBaseSize, CurrentUsage, PeakUsage
+</code></pre>
+<p>Sizes are in MB. A small current usage is normal; Windows writes to the page file far less than people assume.</p>
+<h2 id="under-8-gb">Under 8 GB</h2>
+<p>Windows 11 runs on 4 GB, but a modern browser, a chat app and a game together can easily need more than 8 GB of commit. With 8 GB or less, compression and paging become constant, and that shows up as stutter and slow app switching. For gaming, 16 GB is the comfortable amount for most current titles.</p>
+<p>If you add RAM, match the existing module so the memory runs in dual channel. <a href="../single-channel-vs-dual-channel-ram/index.html">Single vs dual channel RAM</a> explains how to check.</p>
+<p>What doesn't help: &quot;RAM cleaner&quot; apps that empty the standby cache on a timer. Windows refills it, and until it does, files have to be read from disk again.</p>
+<h2 id="how-pc-health-helps">How PC Health helps</h2>
+<p>PC Health's audit flags less than 8 GB of RAM, a disabled page file (with a fix that sets it back to system managed), and low-memory warnings in the event log. The Processes page shows hard page faults per process, so you can see which program is paging. Fix &amp; repair can free standby memory for the specific cases where a game stutters while the cache is huge, and the Memory leaks page watches for processes and drivers that grow without stopping.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Deep dives" data-text="how to find a memory leak in windows: apps, handles and drivers memory use climbs for hours until windows says it&#39;s low. how to tell a real leak from normal caching, and find the app, handle leak or driver behind it." href="../../blog/memory-leak-windows/index.html"><span class="cat">Deep dives</span><h2>How to find a memory leak in Windows: apps, handles and drivers</h2><p>Memory use climbs for hours until Windows says it&#39;s low. How to tell a real leak from normal caching, and find the app, handle leak or driver behind it.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="single channel vs dual channel ram: how to check yours and fix it one stick of ram, or two in the wrong slots, halves memory bandwidth and can hurt 1% lows in cpu-bound games. how to check your channel mode and fix it." href="../../blog/single-channel-vs-dual-channel-ram/index.html"><span class="cat">Troubleshooting</span><h2>Single channel vs dual channel RAM: how to check yours and fix it</h2><p>One stick of RAM, or two in the wrong slots, halves memory bandwidth and can hurt 1% lows in CPU-bound games. How to check your channel mode and fix it.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="why your games stutter on windows 11, and how to find the cause high fps but the game still hitches? stutter is a frame-time problem, not an fps problem. here is how to measure it and track down the eight usual causes." href="../../blog/game-stutter-windows-11/index.html"><span class="cat">Troubleshooting</span><h2>Why your games stutter on Windows 11, and how to find the cause</h2><p>High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.</p><span class="meta">1 December 2026 &middot; 6 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#unused-ram-is-wasted-ram">Unused RAM is wasted RAM</a></li><li><a href="#what-the-numbers-in-task-manager-mean">What the numbers in Task Manager mean</a></li><li><a href="#compression-is-a-feature-not-a-symptom">Compression is a feature, not a symptom</a></li><li><a href="#commit-the-number-that-can-actually-run-out">Commit: the number that can actually run out</a></li><li><a href="#when-high-memory-use-is-a-real-problem">When high memory use is a real problem</a></li><li><a href="#the-page-file-leave-it-on-system-managed">The page file: leave it on, system managed</a></li><li><a href="#under-8-gb">Under 8 GB</a></li><li><a href="#how-pc-health-helps">How PC Health helps</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

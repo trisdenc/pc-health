@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Basic Display Adapter: how to fix | PC Health</title>
+<meta name="description" content="If Device Manager lists Microsoft Basic Display Adapter, Windows has no real graphics driver. Here is why it happens and how to get the proper driver installed.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/microsoft-basic-display-adapter/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="Microsoft Basic Display Adapter: how to fix | PC Health">
+<meta property="og:description" content="If Device Manager lists Microsoft Basic Display Adapter, Windows has no real graphics driver. Here is why it happens and how to get the proper driver installed.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/microsoft-basic-display-adapter/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"\"Microsoft Basic Display Adapter\": why it appears and how to fix it","description":"If Device Manager lists Microsoft Basic Display Adapter, Windows has no real graphics driver. Here is why it happens and how to get the proper driver installed.","articleSection":"Troubleshooting","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/microsoft-basic-display-adapter/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"\"Microsoft Basic Display Adapter\": why it appears and how to fix it","item":"https://trisdenc.github.io/pc-health/blog/microsoft-basic-display-adapter/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Troubleshooting</p>
+  <header class="arthead">
+    <h1>&quot;Microsoft Basic Display Adapter&quot;: why it appears and how to fix it</h1>
+    <p class="lead">If Device Manager lists Microsoft Basic Display Adapter, Windows has no real graphics driver. Here is why it happens and how to get the proper driver installed.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 4 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
+
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>The screen is stuck at 60 Hz, the resolution list is short or wrong, games run badly or refuse to start, and the NVIDIA, AMD or Intel control panel is missing. In Device Manager, under <strong>Display adapters</strong>, there is no graphics card name, just <strong>Microsoft Basic Display Adapter</strong>.</p>
+<p>That entry means one thing: <strong>no proper graphics driver is installed</strong>, so Windows is using its own generic fallback.</p>
+<h2 id="what-the-basic-driver-can-and-cant-do">What the basic driver can and can't do</h2>
+<p>The Microsoft Basic Display Adapter is a minimal driver built into Windows. It puts a picture on the screen using the display mode the firmware set up at boot, and that's about it. It doesn't use the graphics card's 3D engine: when apps need Direct3D, Windows renders it on the CPU instead (that's the <em>Microsoft Basic Render Driver</em> you may see in <code>dxdiag</code>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refresh rate stuck at 60 Hz</td>
+<td>The basic driver can only use display modes the firmware provides, which are usually 60 Hz.</td>
+</tr>
+<tr>
+<td>Few or odd resolution choices</td>
+<td>Only modes the firmware offers are available.</td>
+</tr>
+<tr>
+<td>Games stutter, crawl or won't launch</td>
+<td>3D work runs on the CPU, and many games refuse to run without a hardware driver.</td>
+</tr>
+<tr>
+<td>No GPU control panel, no brightness control on some laptops</td>
+<td>Those come with the vendor's driver.</td>
+</tr>
+<tr>
+<td>Video playback uses lots of CPU</td>
+<td>No hardware video decoding.</td>
+</tr>
+</tbody>
+</table></div>
+<p>To confirm from PowerShell:</p>
+<pre><code class="language-powershell">Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, Status
+</code></pre>
+<p>If the only adapter (or one of them, on a laptop with two GPUs) is <em>Microsoft Basic Display Adapter</em>, carry on below. If your card is listed by name but with a yellow triangle in Device Manager, the driver is installed but failing; <a href="../device-manager-error-codes/index.html">Device Manager error codes</a> explains codes such as 43 and 31.</p>
+<h2 id="why-it-happens">Why it happens</h2>
+<ul>
+<li><strong>A fresh Windows install</strong> before Windows Update has fetched a graphics driver. Often Windows Update installs one by itself once the PC is online.</li>
+<li><strong>A driver install or update that failed</strong> partway, or was cancelled, leaving the old driver removed and the new one not installed.</li>
+<li><strong>A Windows Update interrupted</strong> by a restart or power loss during a driver install.</li>
+<li><strong>A driver removed on purpose</strong>, for example with Display Driver Uninstaller, and nothing installed afterwards.</li>
+<li><strong>A graphics card too new</strong> for the driver Windows has, or too old to have a driver for Windows 10 or 11 at all.</li>
+</ul>
+<h2 id="the-fix-install-the-driver-from-the-gpu-maker">The fix: install the driver from the GPU maker</h2>
+<h3 id="desktop-pcs">Desktop PCs</h3>
+<p>Download the current driver for your card straight from the maker:</p>
+<ul>
+<li><strong>NVIDIA:</strong> nvidia.com/drivers, or the NVIDIA app.</li>
+<li><strong>AMD:</strong> amd.com/support, the Adrenalin package.</li>
+<li><strong>Intel:</strong> Intel's Driver &amp; Support Assistant, or the Arc and Iris Xe graphics driver on intel.com.</li>
+</ul>
+<p>If you don't know what card you have, the hardware ID tells you: in Device Manager, <strong>Microsoft Basic Display Adapter → Properties → Details → Hardware Ids</strong>. <code>VEN_10DE</code> is NVIDIA, <code>VEN_1002</code> is AMD, <code>VEN_8086</code> is Intel.</p>
+<p>Windows Update can also supply one: <strong>Settings → Windows Update → Advanced options → Optional updates → Driver updates</strong>. It's usually an older version than the maker's, but it's a quick way back to a working driver.</p>
+<h3 id="laptops">Laptops</h3>
+<p>Laptop graphics drivers are sometimes customised by the laptop maker, and Intel's or AMD's generic installer may refuse to install, saying the driver isn't validated for this computer. If that happens:</p>
+<ol>
+<li>Install the graphics driver from the <strong>laptop maker's support page</strong> for your exact model first.</li>
+<li>Once that works, the newer driver from Intel, AMD or NVIDIA usually installs over it if you need it.</li>
+</ol>
+<p>On laptops with two GPUs, it usually helps to install the integrated (Intel or AMD) driver before the dedicated one.</p>
+<h2 id="if-the-install-keeps-failing-safe-mode-and-ddu">If the install keeps failing: Safe Mode and DDU</h2>
+<p>When the installer errors out, or the Basic Display Adapter comes back after every restart, remnants of a previous driver are a common cause. Clean them out:</p>
+<ol>
+<li>Download <strong>Display Driver Uninstaller (DDU)</strong> and the driver you want to install.</li>
+<li>Disconnect from the internet, so Windows Update doesn't install its own driver in the middle.</li>
+<li>Boot into Safe Mode: <strong>Settings → System → Recovery → Advanced startup → Restart now</strong>, then <strong>Troubleshoot → Advanced options → Startup Settings → Restart</strong>, and press <strong>4</strong>.</li>
+<li>Run DDU, choose your GPU vendor, and select <strong>Clean and restart</strong>.</li>
+<li>Back in normal Windows, run the driver installer, then reconnect to the internet.</li>
+</ol>
+<p>If even a clean install fails, check <strong>Settings → Windows Update</strong> for pending updates and install them first: some drivers need a minimum Windows build.</p>
+<h2 id="after-its-fixed">After it's fixed</h2>
+<p>Check that Device Manager now shows your card by name, then set the refresh rate under <strong>Settings → System → Display → Advanced display</strong>. If it's still at 60 Hz with the right driver, the cable or port is the next suspect: see <a href="../monitor-refresh-rate-60hz/index.html">Monitor stuck at 60 Hz</a>.</p>
+<h2 id="how-pc-health-helps">How PC Health helps</h2>
+<p>PC Health's audit flags the Microsoft Basic Display Adapter as <em>&quot;No proper graphics driver installed&quot;</em> and tells you to install the driver from NVIDIA, AMD or Intel. It also lists any devices with Device Manager error codes, and Fix &amp; repair can create a restore point before you change drivers.</p>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Troubleshooting" data-text="device manager yellow triangle: what error codes 10, 28, 31 and 43 mean a device manager yellow triangle comes with an error code that says what failed. here is what codes 10, 22, 28, 31, 39, 43, 45 and 52 mean and how to fix each." href="../../blog/device-manager-error-codes/index.html"><span class="cat">Troubleshooting</span><h2>Device Manager yellow triangle: what error codes 10, 28, 31 and 43 mean</h2><p>A Device Manager yellow triangle comes with an error code that says what failed. Here is what codes 10, 22, 28, 31, 39, 43, 45 and 52 mean and how to fix each.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="is your 144 hz monitor stuck at 60 hz? how to check and fix it a 144 hz monitor that feels no smoother than your old one is often running at 60 hz. how to check, and the usual causes: settings, cables, ports and drivers." href="../../blog/monitor-refresh-rate-60hz/index.html"><span class="cat">Troubleshooting</span><h2>Is your 144 Hz monitor stuck at 60 Hz? How to check and fix it</h2><p>A 144 Hz monitor that feels no smoother than your old one is often running at 60 Hz. How to check, and the usual causes: settings, cables, ports and drivers.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="&quot;display driver stopped responding and has recovered&quot;: what it means and how to fix it the screen goes black for a second, the game crashes, and event viewer blames nvlddmkm or amdkmdag. here is how windows&#39; gpu timeout works and how to find what&#39;s really failing." href="../../blog/display-driver-stopped-responding/index.html"><span class="cat">Troubleshooting</span><h2>&quot;Display driver stopped responding and has recovered&quot;: what it means and how to fix it</h2><p>The screen goes black for a second, the game crashes, and Event Viewer blames nvlddmkm or amdkmdag. Here is how Windows&#39; GPU timeout works and how to find what&#39;s really failing.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-the-basic-driver-can-and-cant-do">What the basic driver can and can't do</a></li><li><a href="#why-it-happens">Why it happens</a></li><li><a href="#the-fix-install-the-driver-from-the-gpu-maker">The fix: install the driver from the GPU maker</a></li><li><a href="#if-the-install-keeps-failing-safe-mode-and-ddu">If the install keeps failing: Safe Mode and DDU</a></li><li><a href="#after-its-fixed">After it's fixed</a></li><li><a href="#how-pc-health-helps">How PC Health helps</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>

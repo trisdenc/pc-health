@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intel 13th/14th gen crashes: check your microcode | PC Health</title>
+<meta name="description" content="Raptor Lake desktop CPUs can become unstable and crash games. Here is which chips are affected, how to check your microcode in 30 seconds, and what to do if the fix came too late.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/blog/intel-13th-14th-gen-crashes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="Intel 13th/14th gen crashes: check your microcode | PC Health">
+<meta property="og:description" content="Raptor Lake desktop CPUs can become unstable and crash games. Here is which chips are affected, how to check your microcode in 30 seconds, and what to do if the fix came too late.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/blog/intel-13th-14th-gen-crashes/">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/blog.css">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Intel 13th and 14th gen crashes: how to check you have the microcode fix","description":"Raptor Lake desktop CPUs can become unstable and crash games. Here is which chips are affected, how to check your microcode in 30 seconds, and what to do if the fix came too late.","articleSection":"Known issues","datePublished":"2026-12-01","dateModified":"2026-12-04","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/intel-13th-14th-gen-crashes/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"Intel 13th and 14th gen crashes: how to check you have the microcode fix","item":"https://trisdenc.github.io/pc-health/blog/intel-13th-14th-gen-crashes/"}]}]</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
+    </nav>
+    <a class="btn buy" href="../../index.html#download">Download free</a>
+  </div>
+</header><main class="wrap">
+  <p class="crumbs"><a href="../index.html">Blog</a> / Known issues</p>
+  <header class="arthead">
+    <h1>Intel 13th and 14th gen crashes: how to check you have the microcode fix</h1>
+    <p class="lead">Raptor Lake desktop CPUs can become unstable and crash games. Here is which chips are affected, how to check your microcode in 30 seconds, and what to do if the fix came too late.</p>
+    <p class="meta">By Trisden &middot; 1 December 2026 &middot; Updated 4 December 2026 &middot; 4 min read &middot; <a href="../index.html#known-issues">Known issues</a></p>
+    <p class="status"><b>Status</b> Fix available. Update your BIOS; damage already done is not reversed.</p>
+  </header>
+  <div class="layout">
+    <article class="prose">
+<p>If you own an Intel Core i9-13900K, i7-14700K or a similar 13th- or 14th-gen desktop CPU, and games crash with errors like <em>&quot;out of video memory&quot;</em>, <em>&quot;shader decompression failed&quot;</em> or random blue screens, the CPU itself may be the cause. This is a known, confirmed problem with a fix, but the fix only works if it's actually installed.</p>
+<h2 id="what-happened">What happened</h2>
+<p>In 2024 Intel confirmed that many 13th- and 14th-gen Core desktop processors (the &quot;Raptor Lake&quot; and &quot;Raptor Lake Refresh&quot; families) could become unstable over time. Intel called it <strong>Vmin Shift Instability</strong>: running at elevated voltage and temperature gradually degrades part of the CPU's core clock circuitry, and the chip then needs more voltage than it's given to stay stable.</p>
+<p>Intel traced the elevated voltage to several causes and shipped microcode fixes for them in stages:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Microcode</th>
+<th>Released</th>
+<th>What it addressed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x125</code></td>
+<td>June 2024</td>
+<td>High clock speeds allowed at high temperatures (eTVB)</td>
+</tr>
+<tr>
+<td><code>0x129</code></td>
+<td>August 2024</td>
+<td>Voltage requests above 1.55 V</td>
+</tr>
+<tr>
+<td><code>0x12B</code></td>
+<td>September 2024</td>
+<td>Elevated voltage at idle and light load. Includes the two fixes above. <strong>The key one.</strong></td>
+</tr>
+<tr>
+<td>Later revisions</td>
+<td>2025 onward</td>
+<td>Further refinements. Install the newest BIOS available.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Microcode reaches your PC in a <strong>BIOS update</strong> from your motherboard or PC maker. Windows Update can also deliver microcode, but the BIOS route is the one Intel and board makers point to.</p>
+<h2 id="which-cpus-are-affected">Which CPUs are affected</h2>
+<p>Intel's guidance covers <strong>13th- and 14th-gen Core desktop processors rated at 65 W or more</strong>: the K, KF and KS models (such as the i5-13600K, i7-13700K, i9-13900K, i7-14700K and i9-14900K) and the 65 W non-K models built on the same design. Intel said <strong>laptop processors are not affected</strong>. Some lower-end desktop models use the older Alder Lake design and aren't affected either. Intel's support pages are the authority for your exact model.</p>
+<h2 id="check-your-microcode-in-30-seconds">Check your microcode in 30 seconds</h2>
+<p>Open PowerShell (no admin needed) and paste:</p>
+<pre><code class="language-powershell">$k = Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0'
+$r = $k.'Update Revision'
+$rev = if ($r.Length -ge 8 -and [BitConverter]::ToUInt32($r, 4)) { [BitConverter]::ToUInt32($r, 4) } else { [BitConverter]::ToUInt32($r, 0) }
+'{0}: microcode 0x{1:X}' -f $k.ProcessorNameString.Trim(), $rev
+</code></pre>
+<p>It prints your CPU name and the microcode revision it's running, for example <code>13th Gen Intel(R) Core(TM) i7-13700K: microcode 0x12F</code>. Microcode is shown in hexadecimal: <strong>0x12B or higher means you have the main fix</strong>. Tools like HWiNFO show the same value.</p>
+<h2 id="if-your-microcode-is-older-than-0x12b">If your microcode is older than 0x12B</h2>
+<ol>
+<li><strong>Update the BIOS</strong> to the newest version from your motherboard maker's support page for your exact board. The release notes usually mention the microcode version.</li>
+<li><strong>Use Intel's default power profile</strong> in the BIOS (often called <em>Intel Default Settings</em> or <em>Intel Baseline</em>) rather than the board's &quot;unlimited&quot; profile.</li>
+<li><strong>Re-check</strong> with the command above after the update.</li>
+</ol>
+<h2 id="if-youre-on-0x12b-or-newer-and-still-crashing">If you're on 0x12B or newer and still crashing</h2>
+<p>The microcode <strong>prevents further degradation, but it doesn't repair a CPU that has already degraded</strong>. If the crashes continue after the update with the BIOS at default settings:</p>
+<ul>
+<li>Rule out the other usual causes first: memory profiles (XMP), GPU drivers and the power supply. See <a href="../kernel-power-41/index.html">Kernel-Power 41</a> and <a href="../display-driver-stopped-responding/index.html">display driver stopped responding</a>.</li>
+<li>If those check out, contact <strong>Intel support</strong> or the shop or PC maker you bought from. Intel <strong>extended the warranty by two years</strong> for affected desktop processors because of this issue.</li>
+</ul>
+<h2 id="symptoms-that-point-to-the-cpu">Symptoms that point to the CPU</h2>
+<ul>
+<li>Games crashing with &quot;out of video memory&quot; on a card with plenty of VRAM, especially Unreal Engine games</li>
+<li>&quot;Shader decompression&quot; or &quot;Oodle decompression failed&quot; errors</li>
+<li>Crashes that get more frequent over weeks or months</li>
+<li>Blue screens with different codes each time (<a href="../blue-screen-stop-codes/index.html">stop codes explained</a>), and <a href="../whea-logger-hardware-errors/index.html">WHEA hardware errors</a> in Event Viewer</li>
+<li>Instability that improves when you lower the CPU's clock speed or power limit</li>
+</ul>
+<h2 id="how-pc-health-checks-this">How PC Health checks this</h2>
+<p>On its Crashes page PC Health reads your CPU's model ID and microcode revision. It identifies chips built on the affected Raptor Lake design (including the Core i5 K models) by that ID rather than by name, so it leaves out laptop chips, 35 W T models and the lower-end models built on the older Alder Lake design. For an affected chip it says whether the 0x12B fix is installed, and connects it to the crashes it finds. If you've had blue screens, sudden restarts or GPU hangs on an older microcode, the BIOS update goes to the top of the list.</p>
+<h2 id="change-log">Change log</h2>
+<ul>
+<li><strong>4 December 2026:</strong> PC Health's check now covers every affected desktop model (including Core i5 K), identified by CPU model ID.</li>
+<li><strong>1 December 2026:</strong> First published.</li>
+</ul>
+
+      <aside class="cta">
+        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <div>
+          <h2>Let PC Health find it for you</h2>
+          <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
+          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+        </div>
+      </aside>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Troubleshooting" data-text="kernel-power event 41: why your pc restarts without a blue screen your pc switched off or restarted with no blue screen, and event viewer shows kernel-power 41. here is what the event really means and how to narrow down the cause." href="../../blog/kernel-power-41/index.html"><span class="cat">Troubleshooting</span><h2>Kernel-Power Event 41: why your PC restarts without a blue screen</h2><p>Your PC switched off or restarted with no blue screen, and Event Viewer shows Kernel-Power 41. Here is what the event really means and how to narrow down the cause.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="&quot;display driver stopped responding and has recovered&quot;: what it means and how to fix it the screen goes black for a second, the game crashes, and event viewer blames nvlddmkm or amdkmdag. here is how windows&#39; gpu timeout works and how to find what&#39;s really failing." href="../../blog/display-driver-stopped-responding/index.html"><span class="cat">Troubleshooting</span><h2>&quot;Display driver stopped responding and has recovered&quot;: what it means and how to fix it</h2><p>The screen goes black for a second, the game crashes, and Event Viewer blames nvlddmkm or amdkmdag. Here is how Windows&#39; GPU timeout works and how to find what&#39;s really failing.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="why your games stutter on windows 11, and how to find the cause high fps but the game still hitches? stutter is a frame-time problem, not an fps problem. here is how to measure it and track down the eight usual causes." href="../../blog/game-stutter-windows-11/index.html"><span class="cat">Troubleshooting</span><h2>Why your games stutter on Windows 11, and how to find the cause</h2><p>High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.</p><span class="meta">1 December 2026 &middot; 6 min read</span></a></div></section>
+    </article>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-happened">What happened</a></li><li><a href="#which-cpus-are-affected">Which CPUs are affected</a></li><li><a href="#check-your-microcode-in-30-seconds">Check your microcode in 30 seconds</a></li><li><a href="#if-your-microcode-is-older-than-0x12b">If your microcode is older than 0x12B</a></li><li><a href="#if-youre-on-0x12b-or-newer-and-still-crashing">If you're on 0x12B or newer and still crashing</a></li><li><a href="#symptoms-that-point-to-the-cpu">Symptoms that point to the CPU</a></li><li><a href="#how-pc-health-checks-this">How PC Health checks this</a></li><li><a href="#change-log">Change log</a></li></ol></nav>
+  </div>
+</main><footer><div class="wrap">
+  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
+  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+</div></footer>
+</body>
+</html>
