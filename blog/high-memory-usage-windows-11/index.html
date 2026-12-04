@@ -14,29 +14,32 @@
 <meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
-<link rel="icon" href="../../favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECEAE4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121110">
+<link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/brand.css">
 <link rel="stylesheet" href="../../blog/blog.css">
 <meta property="article:published_time" content="2026-12-01">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why is my RAM usage so high? In use, standby, compressed and commit explained","description":"Task Manager shows most of your RAM in use with almost nothing free. Usually that's by design. How to read the numbers and spot when memory is a real problem.","articleSection":"Deep dives","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/high-memory-usage-windows-11/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/logo.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"Why is my RAM usage so high? In use, standby, compressed and commit explained","item":"https://trisdenc.github.io/pc-health/blog/high-memory-usage-windows-11/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why is my RAM usage so high? In use, standby, compressed and commit explained","description":"Task Manager shows most of your RAM in use with almost nothing free. Usually that's by design. How to read the numbers and spot when memory is a real problem.","articleSection":"Deep dives","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://trisdenc.github.io/pc-health/blog/high-memory-usage-windows-11/","image":"https://trisdenc.github.io/pc-health/img/og.png","author":{"@type":"Organization","name":"Trisden","url":"https://trisdenc.github.io/pc-health/"},"publisher":{"@type":"Organization","name":"Trisden","logo":{"@type":"ImageObject","url":"https://trisdenc.github.io/pc-health/img/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PC Health","item":"https://trisdenc.github.io/pc-health/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://trisdenc.github.io/pc-health/blog/"},{"@type":"ListItem","position":3,"name":"Why is my RAM usage so high? In use, standby, compressed and commit explained","item":"https://trisdenc.github.io/pc-health/blog/high-memory-usage-windows-11/"}]}]</script>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../../index.html"><img src="../../img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <a class="brand" href="../../index.html"><img src="../../img/icon.svg" alt="" width="30" height="30">PC Health</a>
     <nav class="links" aria-label="Sections">
       <a href="../../index.html#stutter">Stutter</a><a href="../../index.html#crashes">Crashes</a><a href="../../index.html#hardware">GPU &amp; drives</a><a href="../../index.html#game-mode">Game mode</a><a href="../../index.html#everything">Everything else</a><a href="../../index.html#faq">FAQ</a><a href="../../blog/index.html">Blog</a>
     </nav>
-    <a class="btn buy" href="../../index.html#download">Download free</a>
+    <a class="btn-line" href="../../index.html#download">Download</a>
   </div>
 </header><main class="wrap">
   <p class="crumbs"><a href="../index.html">Blog</a> / Deep dives</p>
   <header class="arthead">
     <h1>Why is my RAM usage so high? In use, standby, compressed and commit explained</h1>
     <p class="lead">Task Manager shows most of your RAM in use with almost nothing free. Usually that&#39;s by design. How to read the numbers and spot when memory is a real problem.</p>
-    <p class="meta">By Trisden &middot; 1 December 2026 &middot; 5 min read &middot; <a href="../index.html#deep-dives">Deep dives</a></p>
+    <p class="meta">By Trisden &middot; December 1, 2026 &middot; 5 min read &middot; <a href="../index.html#deep-dives">Deep dives</a></p>
 
   </header>
   <div class="layout">
@@ -136,20 +139,21 @@ Get-CimInstance Win32_PageFileUsage | Select-Object Name, AllocatedBaseSize, Cur
 <p>PC Health's audit flags less than 8 GB of RAM, a disabled page file (with a fix that sets it back to system managed), and low-memory warnings in the event log. The Processes page shows hard page faults per process, so you can see which program is paging. Fix &amp; repair can free standby memory for the specific cases where a game stutters while the cache is huge, and the Memory leaks page watches for processes and drivers that grow without stopping.</p>
 
       <aside class="cta">
-        <img src="../../img/logo.png" alt="" width="56" height="56">
+        <img src="../../img/icon.svg" alt="" width="56" height="56">
         <div>
           <h2>Let PC Health find it for you</h2>
           <p>PC Health records stutter, crashes, driver changes and hardware health in the background, then tells you in plain English what caused the problem and how to fix it.</p>
-          <div class="btns"><a class="btn buy" href="../../index.html#download">Download PC Health free</a><a class="btn" href="../../index.html">See how it works</a></div>
+          <div class="btns"><a class="btn" href="../../index.html#download"><i></i>Download PC Health free</a><a class="btn-line" href="../../index.html">See how it works</a></div>
         </div>
       </aside>
-      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Deep dives" data-text="how to find a memory leak in windows: apps, handles and drivers memory use climbs for hours until windows says it&#39;s low. how to tell a real leak from normal caching, and find the app, handle leak or driver behind it." href="../../blog/memory-leak-windows/index.html"><span class="cat">Deep dives</span><h2>How to find a memory leak in Windows: apps, handles and drivers</h2><p>Memory use climbs for hours until Windows says it&#39;s low. How to tell a real leak from normal caching, and find the app, handle leak or driver behind it.</p><span class="meta">1 December 2026 &middot; 5 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="single channel vs dual channel ram: how to check yours and fix it one stick of ram, or two in the wrong slots, halves memory bandwidth and can hurt 1% lows in cpu-bound games. how to check your channel mode and fix it." href="../../blog/single-channel-vs-dual-channel-ram/index.html"><span class="cat">Troubleshooting</span><h2>Single channel vs dual channel RAM: how to check yours and fix it</h2><p>One stick of RAM, or two in the wrong slots, halves memory bandwidth and can hurt 1% lows in CPU-bound games. How to check your channel mode and fix it.</p><span class="meta">1 December 2026 &middot; 4 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="why your games stutter on windows 11, and how to find the cause high fps but the game still hitches? stutter is a frame-time problem, not an fps problem. here is how to measure it and track down the eight usual causes." href="../../blog/game-stutter-windows-11/index.html"><span class="cat">Troubleshooting</span><h2>Why your games stutter on Windows 11, and how to find the cause</h2><p>High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.</p><span class="meta">1 December 2026 &middot; 6 min read</span></a></div></section>
+      <section class="related"><h2>Keep reading</h2><div class="posts"><a class="post" data-cat="Deep dives" data-text="how to find a memory leak in windows: apps, handles and drivers memory use climbs for hours until windows says it&#39;s low. how to tell a real leak from normal caching, and find the app, handle leak or driver behind it." href="../../blog/memory-leak-windows/index.html"><span class="cat">Deep dives</span><h2>How to find a memory leak in Windows: apps, handles and drivers</h2><p>Memory use climbs for hours until Windows says it&#39;s low. How to tell a real leak from normal caching, and find the app, handle leak or driver behind it.</p><span class="meta">December 1, 2026 &middot; 5 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="single channel vs dual channel ram: how to check yours and fix it one stick of ram, or two in the wrong slots, halves memory bandwidth and can hurt 1% lows in cpu-bound games. how to check your channel mode and fix it." href="../../blog/single-channel-vs-dual-channel-ram/index.html"><span class="cat">Troubleshooting</span><h2>Single channel vs dual channel RAM: how to check yours and fix it</h2><p>One stick of RAM, or two in the wrong slots, halves memory bandwidth and can hurt 1% lows in CPU-bound games. How to check your channel mode and fix it.</p><span class="meta">December 1, 2026 &middot; 4 min read</span></a><a class="post" data-cat="Troubleshooting" data-text="why your games stutter on windows 11, and how to find the cause high fps but the game still hitches? stutter is a frame-time problem, not an fps problem. here is how to measure it and track down the eight usual causes." href="../../blog/game-stutter-windows-11/index.html"><span class="cat">Troubleshooting</span><h2>Why your games stutter on Windows 11, and how to find the cause</h2><p>High FPS but the game still hitches? Stutter is a frame-time problem, not an FPS problem. Here is how to measure it and track down the eight usual causes.</p><span class="meta">December 1, 2026 &middot; 6 min read</span></a></div></section>
     </article>
     <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#unused-ram-is-wasted-ram">Unused RAM is wasted RAM</a></li><li><a href="#what-the-numbers-in-task-manager-mean">What the numbers in Task Manager mean</a></li><li><a href="#compression-is-a-feature-not-a-symptom">Compression is a feature, not a symptom</a></li><li><a href="#commit-the-number-that-can-actually-run-out">Commit: the number that can actually run out</a></li><li><a href="#when-high-memory-use-is-a-real-problem">When high memory use is a real problem</a></li><li><a href="#the-page-file-leave-it-on-system-managed">The page file: leave it on, system managed</a></li><li><a href="#under-8-gb">Under 8 GB</a></li><li><a href="#how-pc-health-helps">How PC Health helps</a></li></ol></nav>
   </div>
 </main><footer><div class="wrap">
-  <span>&copy; 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
-  <span><a href="../../index.html">PC Health</a> &middot; <a href="../../blog/index.html">Blog</a> &middot; <a href="../../blog/feed.xml">RSS</a></span>
+  <span class="label">PC Health &middot; by Trisden</span>
+  <nav aria-label="Site"><a href="../../about.html">About &amp; attributions</a><a href="../../privacy.html">Privacy</a><a href="../../blog/index.html">Blog</a><a href="../../blog/feed.xml">RSS</a><a href="../../index.html#download">Download</a></nav>
+  <small>&copy; 2026 Trisden. PC Health isn't affiliated with or endorsed by Microsoft, NVIDIA, Intel or AMD.</small>
 </div></footer>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | PC Health</title>
+<meta name="description" content="What PC Health and this site send over the internet, and what they keep on your PC. In short: only the update check.">
+<link rel="canonical" href="https://trisdenc.github.io/pc-health/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PC Health by Trisden">
+<meta property="og:title" content="Privacy | PC Health">
+<meta property="og:description" content="What PC Health and this site send over the internet, and what they keep on your PC. In short: only the update check.">
+<meta property="og:url" content="https://trisdenc.github.io/pc-health/privacy.html">
+<meta property="og:image" content="https://trisdenc.github.io/pc-health/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECEAE4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121110">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/brand.css">
+<link rel="stylesheet" href="blog/blog.css">
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.svg" alt="" width="30" height="30">PC Health</a>
+    <nav class="links" aria-label="Sections">
+      <a href="index.html#stutter">Stutter</a><a href="index.html#crashes">Crashes</a><a href="index.html#hardware">GPU &amp; drives</a><a href="index.html#game-mode">Game mode</a><a href="index.html#everything">Everything else</a><a href="index.html#faq">FAQ</a><a href="blog/index.html">Blog</a>
+    </nav>
+    <a class="btn-line" href="index.html#download">Download</a>
+  </div>
+</header><main class="wrap page">
+  <h1 class="display">Privacy</h1>
+  <p class="lead">PC Health works on your PC and keeps what it finds there. It has no account, ads, analytics or telemetry.</p>
+  <p class="label">Last updated December 4, 2026</p>
+
+  <h2>What the app sends</h2>
+  <p>Only the update check. Shortly after it starts and every 12 hours, PC Health downloads a small file from GitHub that says which version is the newest. If there's a newer one, it downloads the installer from GitHub too. The request carries nothing about you or your PC beyond what any download does: like every website, GitHub sees your IP address. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</p>
+  <p>You can turn the update check off on the Flight recorder page (<b>Check for updates automatically</b>).</p>
+  <p>A few buttons open a web page in your browser, such as your graphics-card maker's driver page in Fix &amp; repair. Those pages are run by their own owners.</p>
+
+  <h2>What the app keeps on your PC</h2>
+  <ul>
+    <li>Stutter captures, game sessions, configuration snapshots and settings, in <code>%LocalAppData%\PcHealth</code>.</li>
+    <li>Reports only when you export or copy one. They include your computer's name, hardware details and app file paths, so look them over before you share one.</li>
+  </ul>
+  <p>Uninstalling PC Health leaves that folder in place, so your history survives a reinstall. Delete the folder to remove it.</p>
+
+  <h2>This website</h2>
+  <p>This site has no cookies, analytics or trackers, and serves its own fonts. It's hosted on GitHub Pages, and the installer is downloaded from GitHub Releases, so GitHub handles those requests under its privacy statement.</p>
+
+  <h2>Questions</h2>
+  <p>Ask on <a href="https://github.com/trisdenc/pc-health/issues" rel="noopener">GitHub</a>. If this page changes, the date at the top changes with it.</p>
+</main>
+<footer><div class="wrap">
+  <span class="label">PC Health &middot; by Trisden</span>
+  <nav aria-label="Site"><a href="about.html">About &amp; attributions</a><a href="privacy.html">Privacy</a><a href="blog/index.html">Blog</a><a href="blog/feed.xml">RSS</a><a href="index.html#download">Download</a></nav>
+  <small>&copy; 2026 Trisden. PC Health isn't affiliated with or endorsed by Microsoft, NVIDIA, Intel or AMD.</small>
+</div></footer>
+</body>
+</html>

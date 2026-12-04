@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PC Health by Trisden</title>
 <meta name="description" content="PC Health finds out why your Windows PC stutters, crashes or slows down, names the cause in plain English, and fixes what it safely can.">
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECEAE4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121110">
 <!-- seo:start (written by blog\build.ps1) -->
 <link rel="canonical" href="https://trisdenc.github.io/pc-health/">
 <meta property="og:type" content="website">
@@ -17,134 +21,99 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="PC Health blog" href="https://trisdenc.github.io/pc-health/blog/feed.xml">
 <!-- seo:end -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/brand.css">
 <style>
-/* VOICE  occasion: a product site for PC gamers and tinkerers, confident, specific, no hype
-   IDEA   the app itself: its night-black window, sky-blue accent and a stutter capture that names the cause
-   PICTURE a large app window drawing a frame-time trace whose one spike is explained by a callout and event lanes
-   COLOUR  near-black #0d1014 ground (fixed, the app is dark-only), panels #161a20, sky #4cc2ff accent, amber and red only for problems
-   TYPE    Inter Tight 700 for display, Inter for text (close to the app's Segoe UI Variable)
-   LAYOUT  laptop: title across the top, the app window full width beneath; then alternating screenshot bands; phone: stacked */
-:root{color-scheme:dark;--bg:#0d1014;--panel:#161a20;--card:#1c2128;--line:#2a3038;--ink:#e8edf2;--sub:#9aa3ae;--sky:#4cc2ff;--skyink:#06131c;--warn:#f5b942;--bad:#ff6363;--good:#3dd68c;--violet:#b48cff}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--sky)}
-img{max-width:100%;height:auto;display:block}
-h1,h2,h3{font-family:"Inter Tight",Inter,"Segoe UI",sans-serif;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(38px,5.6vw,64px);line-height:1.04}
-h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08}
+/* Product page. Base tokens, type, buttons, nav and footer are in css/brand.css (Trisden brand v1.1).
+   IDEA    the app as an instrument: an ink-framed window drawing a frame-time trace whose one spike is explained
+   COLOR   paper and ink; signal orange marks only the hitch, its cause and the main action */
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+h1{font-size:clamp(46px,6.6vw,92px)}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08}
 h3{font-size:19px;line-height:1.25}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
-.sub{color:var(--sub)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:background .15s,transform .15s}
-.btn:hover{background:#242a33}
-.btn:focus-visible,summary:focus-visible,.nav a:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
-.btn.buy{background:var(--sky);border-color:var(--sky);color:var(--skyink)}
-.btn.buy:hover{background:#7fd4ff}
-.price{white-space:nowrap}
-
-/* Nav */
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:calc(1240px + 10vw)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;margin-right:auto}
-.brand img{width:32px;height:32px}
-.brand small{display:block;color:var(--sub);font-weight:400;font-size:13px;line-height:1.1}
-.links{display:flex;gap:22px;flex-wrap:wrap}
-.links a{color:var(--sub);text-decoration:none;font-size:15px}
-.links a:hover{color:var(--ink)}
-.nav .btn{min-height:40px;padding:0 16px}
+.band{padding-block:clamp(52px,7vw,104px)}
+.sub{color:var(--mute)}
 
 /* Hero */
-.hero{padding-bottom:0}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
-.hero .lead{font-size:clamp(17px,1.6vw,19px);color:var(--sub);max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.cta .note{flex-basis:100%;font-size:14px;color:var(--sub)}
-.win{border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:var(--panel);box-shadow:0 -30px 80px -40px rgba(76,194,255,.35);overflow:hidden}
-.bar{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;background:#1b2027;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px;align-items:end;margin-bottom:44px}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.cta .note{flex-basis:100%;font-size:14px;color:var(--mute)}
+.win{border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--card);box-shadow:0 22px 44px -34px rgb(0 0 0/.45);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-bottom:1px solid var(--rule);font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .bar img{width:16px;height:16px}
-.bar .dots{margin-left:auto;display:flex;gap:18px;color:#6b7480;letter-spacing:.1em}
+.bar .dots{margin-left:auto;display:flex;gap:18px;letter-spacing:.1em}
 .cap{padding:20px clamp(14px,2.4vw,28px) 26px}
 .caphead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:12px}
-.caphead b{font-size:17px}
-.caphead span{font-size:14px;color:var(--sub);white-space:nowrap}
-.caphead .bad{color:var(--bad)}
+.caphead b{font-size:17px;color:var(--ink)}
+.caphead span{font:13px var(--mono);color:var(--mute);white-space:nowrap}
+.caphead .bad{color:var(--sigtx)}
 .chart{position:relative;height:clamp(340px,34vw,400px)}
 .chart svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:1000px){.chart{height:auto}.chart svg{position:relative;display:block;height:300px}}
-.chart svg text{font:12px Inter,sans-serif;fill:var(--sub);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
-.callout{position:absolute;left:96px;top:6px;width:min(400px,48%);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}
-.callout b{display:block;font-size:15px;color:var(--ink);margin:2px 0 4px}
-.callout .t{color:var(--warn);font-size:13px;font-weight:600}
-.callout p{color:var(--sub)}
-.illus{font-size:13px;color:var(--sub);margin-top:10px}
+.chart svg text{font:11px var(--mono);fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.callout{position:absolute;left:96px;top:6px;width:min(410px,48%);background:var(--card);border:1.5px solid var(--ink);border-radius:var(--radius);padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:0 12px 26px -20px rgb(0 0 0/.5)}
+.callout b{display:block;font-size:15px;color:var(--ink);margin:4px 0}
+.callout .t{color:var(--sigtx);font:500 11.5px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.callout p{color:var(--mute)}
+.illus{font-size:13px;color:var(--mute);margin-top:10px}
 
 /* Feature bands */
 .feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
 .feat.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .feat.flip .txt{order:2}
-.txt p{color:var(--sub);margin-top:14px}
+.txt p{margin-top:14px}
 .txt ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-.txt li{padding-left:28px;position:relative}
-.txt li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:7px;border-left:2px solid var(--sky);border-bottom:2px solid var(--sky);transform:rotate(-45deg)}
-.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}
-.alt{background:var(--panel);border-block:1px solid var(--line)}
+.txt li{padding-left:28px;position:relative;color:var(--ink)}
+.txt li::before,.plan li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:7px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.shot{border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.alt{background:var(--card);border-block:1px solid var(--rule)}
 .alt .shot{background:var(--bg)}
-.kicker{color:var(--sky);font-weight:600;font-size:15px;margin-bottom:10px}
+.kicker{margin-bottom:12px}
 
 /* Everything else */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-.tile svg{width:26px;height:26px;stroke:var(--sky);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
-.tile p{color:var(--sub);font-size:15px;margin-top:6px}
-.tile em{font-style:normal;color:var(--warn);font-size:13px;white-space:nowrap}
+.tile{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:20px}
+.tile svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.tile p{color:var(--mute);font-size:15px;margin-top:6px}
+.tile em{display:block;font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-style:normal;margin-top:4px}
 
 /* Trust */
 .trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,4vw,56px)}
 .trust dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px}
-.trust dt{font-weight:600;font-size:17px}
-.trust dd{margin:6px 0 0;color:var(--sub);font-size:15px}
+.trust dt{font-weight:700;font-size:17px;color:var(--ink)}
+.trust dd{margin:6px 0 0;color:var(--mute);font-size:15px}
 
 /* Download */
 .buyrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
-.plan{background:var(--card);border:1px solid var(--sky);border-radius:14px;padding:clamp(22px,3vw,34px)}
-.plan .amt{font-family:"Inter Tight",sans-serif;font-size:clamp(48px,6vw,64px);font-weight:700;line-height:1;margin:8px 0 6px}
+.plan{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--radius);padding:clamp(22px,3vw,34px)}
+.plan .amt{font-size:clamp(56px,7vw,80px);margin:10px 0 8px;color:var(--ink)}
 .plan ul,.req ul{margin:20px 0 26px;padding:0;list-style:none;display:grid;gap:9px}
 .plan li,.req li{padding-left:26px;position:relative;font-size:15px}
-.plan li::before{content:"";position:absolute;left:3px;top:.55em;width:11px;height:6px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
-.req{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3vw,34px)}
-.req li::before{content:"";position:absolute;left:6px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--sub)}
-.req li b{font-weight:600}
-.req p{font-size:14px;color:var(--sub)}
+.req{border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(22px,3vw,34px)}
+.req li::before{content:"";position:absolute;left:6px;top:.62em;width:6px;height:6px;background:var(--mute)}
+.req li b{font-weight:700;color:var(--ink)}
+.req p{font-size:14px;color:var(--mute)}
 
 /* FAQ */
 .faq{max-width:860px}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:17px;position:relative}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:700;font-size:17px;color:var(--ink);position:relative;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:24px;color:var(--sky);font-weight:400}
-details[open] summary::after{content:"–"}
-details p{color:var(--sub);padding-bottom:18px;max-width:70ch}
+summary::after{content:"+";position:absolute;right:6px;top:15px;font:400 22px var(--mono);color:var(--ink)}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:18px;max-width:70ch}
 
-/* Closing + footer */
-.close{text-align:center;background:linear-gradient(180deg,var(--bg),#0f1a22)}
-.close img{width:72px;height:72px;margin:0 auto 18px}
+/* Closing */
+.close{text-align:center;border-top:1px solid var(--rule)}
+.close img{width:64px;height:64px;margin:0 auto 22px}
+.close h2{font-size:clamp(40px,5.4vw,72px)}
 .close .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:14px;color:var(--sub)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer a{color:var(--sub)}
 
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trust{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.links{display:none}.hero .top{grid-template-columns:minmax(0,1fr);gap:8px}.feat,.feat.flip{grid-template-columns:minmax(0,1fr)}.feat.flip .txt{order:0}.buyrow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr);gap:10px}.feat,.feat.flip{grid-template-columns:minmax(0,1fr)}.feat.flip .txt{order:0}.buyrow{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.callout{position:static;width:auto;margin-bottom:12px}}
-@media(max-width:640px){.chart svg{height:290px}.grid,.trust dl{grid-template-columns:minmax(0,1fr)}.bar .dots{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+@media(max-width:640px){.chart svg{height:290px}.grid,.trust dl{grid-template-columns:minmax(0,1fr)}.bar .dots{display:none}.nav .btn-line{padding:0 10px}}
 @keyframes pulse{0%{r:7;opacity:.9}100%{r:22;opacity:0}}
 .pulse{animation:pulse 1.8s ease-out infinite}
 </style>
@@ -153,11 +122,11 @@ footer a{color:var(--sub)}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="32" height="32"><span>PC Health<small>by Trisden</small></span></a>
+    <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="30" height="30">PC Health</a>
     <nav class="links" aria-label="Sections">
       <a href="#stutter">Stutter</a><a href="#crashes">Crashes</a><a href="#hardware">GPU &amp; drives</a><a href="#game-mode">Game mode</a><a href="#everything">Everything else</a><a href="#faq">FAQ</a><a href="blog/index.html">Blog</a>
     </nav>
-    <a class="btn buy" href="#download">Download free</a>
+    <a class="btn-line" href="#download">Download</a>
   </div>
 </header>
 
@@ -165,19 +134,19 @@ footer a{color:var(--sub)}
   <section class="band hero" id="stutter">
     <div class="wrap">
       <div class="top">
-        <h1>Find out exactly why your PC stutters.</h1>
+        <h1 class="display">Find out exactly why your PC stutters.</h1>
         <div>
           <p class="lead">PC Health records every frame and every system event in the background. When a game hitches, it shows you the frame, what Windows was doing at that moment, and the cause in plain English: a driver, the page file, a slow disk, a background app. Then it helps you fix it.</p>
           <div class="cta">
-            <a class="btn buy" href="#download">Download PC Health free</a>
-            <a class="btn" href="#everything">See everything it does</a>
+            <a class="btn" href="#download"><i></i>Download PC Health free</a>
+            <a class="btn-line" href="#everything">See everything it does</a>
             <span class="note">Free. Windows 10 and 11, 64-bit. One installer, nothing else to download.</span>
           </div>
         </div>
       </div>
 
       <div class="win" aria-label="Illustration of a PC Health stutter capture">
-        <div class="bar"><img src="img/logo.png" alt="">PC Health · Flight recorder<span class="dots" aria-hidden="true">—&nbsp;&nbsp;▢&nbsp;&nbsp;✕</span></div>
+        <div class="bar"><img src="img/icon.svg" alt="">PC Health · Flight recorder<span class="dots" aria-hidden="true">—&nbsp;&nbsp;▢&nbsp;&nbsp;✕</span></div>
         <div class="cap">
           <div class="caphead">
             <b>Capture: StarfallTactics.exe</b>
@@ -200,7 +169,7 @@ footer a{color:var(--sub)}
   <section class="band alt" id="crashes">
     <div class="wrap feat">
       <div class="txt">
-        <p class="kicker">Crashes</p>
+        <p class="kicker label">Crashes</p>
         <h2>Blue screens and sudden restarts, explained.</h2>
         <p>Up to six months of blue screens, power-loss restarts, graphics-card hangs and hardware errors, each with what it means and what to do. PC Health reads Windows' crash dumps itself, so you don't need a debugger, and names the driver involved.</p>
         <ul>
@@ -209,14 +178,14 @@ footer a{color:var(--sub)}
           <li>Graphics-driver hangs grouped into one incident instead of 129 log entries</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/crashes.jpg" alt="The Crashes page showing sudden restarts and GPU recoveries with explanations" width="1304" height="732" loading="lazy"></div>
+      <div class="shot"><picture><source srcset="img/crashes-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/crashes.webp" alt="The Crashes page showing sudden restarts and GPU recoveries with explanations" width="1304" height="732" loading="lazy"></picture></div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap feat flip">
       <div class="txt">
-        <p class="kicker">What changed?</p>
+        <p class="kicker label">What changed?</p>
         <h2>The update that started it, flagged.</h2>
         <p>A 90-day timeline of every driver, Windows update, app install and setting change, laid next to the crashes and stutter that followed. When a problem goes from rare to frequent right after a change, PC Health puts that change at the top.</p>
         <ul>
@@ -224,14 +193,14 @@ footer a{color:var(--sub)}
           <li>Game sessions and stutter captures on the same timeline</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/changes.jpg" alt="The What changed page flagging a driver install that was followed by app crashes" width="1304" height="642" loading="lazy"></div>
+      <div class="shot"><picture><source srcset="img/changes-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/changes.webp" alt="The What changed page flagging a driver install that was followed by app crashes" width="1304" height="642" loading="lazy"></picture></div>
     </div>
   </section>
 
   <section class="band alt" id="hardware">
     <div class="wrap feat">
       <div class="txt">
-        <p class="kicker">GPU &amp; drives</p>
+        <p class="kicker label">GPU &amp; drives</p>
         <h2>Know when hardware is holding you back.</h2>
         <p>Live graphics-card health every second for NVIDIA, AMD and Intel cards: temperature, clocks, power against its limit, VRAM, fan and PCIe link. On NVIDIA cards you also see the exact reason the driver is slowing the card down. A stutter that lines up with GPU throttling gets blamed on it.</p>
         <ul>
@@ -240,14 +209,14 @@ footer a{color:var(--sub)}
           <li>Warns about a graphics card running on fewer PCIe lanes than it should</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/gpu.jpg" alt="Live graphics card temperature, clock, power and load with a 30-minute chart" width="1304" height="702" loading="lazy"></div>
+      <div class="shot"><picture><source srcset="img/gpu-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/gpu.webp" alt="Live graphics card temperature, clock, power and load with a 30-minute chart" width="1304" height="702" loading="lazy"></picture></div>
     </div>
   </section>
 
   <section class="band" id="game-mode">
     <div class="wrap feat flip">
       <div class="txt">
-        <p class="kicker">Game mode</p>
+        <p class="kicker label">Game mode</p>
         <h2>Your fastest cores for the game. Everything else waits.</h2>
         <p>When a game starts, PC Health switches to a high-performance power plan (except on dual-CCD X3D chips, which AMD says should stay on Balanced), keeps the game on the P-cores of an Intel hybrid CPU (or the 3D V-Cache cores of an AMD X3D chip), and moves browsers, sync clients and launchers to the efficiency cores. When the game closes, everything goes back.</p>
         <ul>
@@ -256,18 +225,18 @@ footer a{color:var(--sub)}
           <li>Off until you turn it on</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/gamemode.jpg" alt="Game mode settings with the list of background apps to hold back" width="1304" height="1002" loading="lazy"></div>
+      <div class="shot"><picture><source srcset="img/gamemode-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/gamemode.webp" alt="Game mode settings with the list of background apps to hold back" width="1304" height="1002" loading="lazy"></picture></div>
     </div>
   </section>
 
   <section class="band alt">
     <div class="wrap feat">
       <div class="txt">
-        <p class="kicker">Boot &amp; shutdown</p>
+        <p class="kicker label">Boot &amp; shutdown</p>
         <h2>See where your startup time goes.</h2>
         <p>Every boot split into BIOS, Windows and the time after you sign in, plus every slow shutdown with who started it. With administrator rights, it lists the apps, drivers and services Windows measured slowing things down.</p>
       </div>
-      <div class="shot"><img src="img/boot.jpg" alt="Boot times split into BIOS and Windows stages over two months" width="1304" height="982" loading="lazy"></div>
+      <div class="shot"><picture><source srcset="img/boot-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/boot.webp" alt="Boot times split into BIOS and Windows stages over two months" width="1304" height="982" loading="lazy"></picture></div>
     </div>
   </section>
 
@@ -298,8 +267,8 @@ footer a{color:var(--sub)}
       <h2>Free. Every feature.</h2>
       <div class="buyrow">
         <div class="plan">
-          <p class="sub">PC Health by Trisden</p>
-          <p class="amt">Free</p>
+          <p class="label">PC Health</p>
+          <p class="amt display">Free</p>
           <p class="sub">No trial, no account, no ads</p>
           <ul>
             <li>All sixteen tools, nothing locked</li>
@@ -310,7 +279,7 @@ footer a{color:var(--sub)}
             <li>Updates itself: one click when a new version is ready</li>
           </ul>
           <!-- Download link: the newest release on GitHub (same repository as const Repo in UpdateService.cs). -->
-          <a class="btn buy" href="https://github.com/trisdenc/pc-health/releases/latest/download/PcHealth-x64.msi">Download for Windows</a>
+          <a class="btn" href="https://github.com/trisdenc/pc-health/releases/latest/download/PcHealth-x64.msi"><i></i>Download for Windows</a>
         </div>
         <div class="req">
           <h3>Requirements</h3>
@@ -345,17 +314,18 @@ footer a{color:var(--sub)}
 
   <section class="band close">
     <div class="wrap">
-      <img src="img/logo.png" alt="" width="72" height="72">
-      <h2>Stop guessing. Start fixing.</h2>
-      <div class="cta"><a class="btn buy" href="#download">Download PC Health free</a></div>
+      <img src="img/icon.svg" alt="" width="64" height="64">
+      <h2 class="display">Stop guessing. Start fixing.</h2>
+      <div class="cta"><a class="btn" href="#download"><i></i>Download PC Health free</a></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Trisden. PC Health is not affiliated with Microsoft, NVIDIA, Intel or AMD.</span>
-    <span><a href="blog/index.html">Blog</a> · <a href="#faq">FAQ</a> · <a href="#download">Download</a> · <a href="#top">Back to top</a></span>
+    <span class="label">PC Health · by Trisden</span>
+    <nav aria-label="Site"><a href="about.html">About &amp; attributions</a><a href="privacy.html">Privacy</a><a href="blog/index.html">Blog</a><a href="#download">Download</a></nav>
+    <small>© 2026 Trisden. PC Health isn't affiliated with or endorsed by Microsoft, NVIDIA, Intel or AMD.</small>
   </div>
 </footer>
 
@@ -390,7 +360,7 @@ footer a{color:var(--sub)}
     ['doc','Reports','Export everything to HTML or text, or run it unattended from Task Scheduler.','']
   ];
   document.getElementById('tiles').innerHTML = tiles.map(([k,t,d,a]) =>
-    `<div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true">${icon[k]}</svg><h3>${t}${a ? ` <em>· ${a}</em>` : ''}</h3><p>${d}</p></div>`).join('');
+    `<div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true">${icon[k]}</svg><h3>${t}${a ? ` <em>${a}</em>` : ''}</h3><p>${d}</p></div>`).join('');
 
   // ---- Hero trace: seeded frame times around 16.7 ms with one explained hitch.
   let seed = 7;
@@ -407,10 +377,10 @@ footer a{color:var(--sub)}
   }
   const hitch = frames[233];
   const lanes = [
-    { name: 'Drivers', col: '#6b7480', ev: frames.filter((f, i) => i % 7 === 3).map(f => [f.t, 2]) },
-    { name: 'Page faults', col: 'var(--warn)', ev: Array.from({ length: 30 }, (_, i) => [hitch.t - 58 + i * 1.9, 2]) },
-    { name: 'Disk', col: 'var(--sky)', ev: [[hitch.t - 57, 52], [frames[60].t, 6], [frames[300].t, 4]] },
-    { name: 'Processes', col: 'var(--violet)', ev: [[frames[150].t, 2]] }
+    { name: 'Drivers', col: 'var(--mute)', ev: frames.filter((f, i) => i % 7 === 3).map(f => [f.t, 2]) },
+    { name: 'Page faults', col: 'var(--sig)', ev: Array.from({ length: 30 }, (_, i) => [hitch.t - 58 + i * 1.9, 2]) },
+    { name: 'Disk', col: 'var(--ink)', ev: [[hitch.t - 57, 52], [frames[60].t, 6], [frames[300].t, 4]] },
+    { name: 'Processes', col: 'var(--mute)', ev: [[frames[150].t, 2]] }
   ];
   const s = document.getElementById('trace');
   const draw = () => {
@@ -424,22 +394,22 @@ footer a{color:var(--sub)}
     const y = ms => bottom - ms / maxMs * (bottom - top);
     let g = '';
     for (const [ms, label] of [[16.7, '60 FPS'], [33.3, '30 FPS'], [50, '50 ms']]) {
-      g += `<line x1="${L}" x2="${W - R}" y1="${y(ms)}" y2="${y(ms)}" stroke="#2a3038" ${ms === 50 ? '' : 'stroke-dasharray="3 5"'}/>`;
+      g += `<line x1="${L}" x2="${W - R}" y1="${y(ms)}" y2="${y(ms)}" style="stroke:var(--rule)" ${ms === 50 ? '' : 'stroke-dasharray="3 5"'}/>`;
       g += `<text x="${L - 6}" y="${y(ms) + 4}" text-anchor="end">${narrow ? Math.round(ms) : label}</text>`;
     }
     const d = frames.map((f, i) => `${i ? 'L' : 'M'}${x(f.t).toFixed(1)},${y(f.ms).toFixed(1)}`).join('');
-    g += `<path d="${d}L${x(t)},${bottom}L${x(frames[0].t)},${bottom}Z" fill="rgba(76,194,255,.08)"/>`;
-    g += `<path d="${d}" fill="none" stroke="var(--sky)" stroke-width="1.6" stroke-linejoin="round"/>`;
+    g += `<path d="${d}L${x(t)},${bottom}L${x(frames[0].t)},${bottom}Z" style="fill:var(--ink);fill-opacity:.05"/>`;
+    g += `<path d="${d}" fill="none" style="stroke:var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>`;
     const hx = x(hitch.t), hy = y(hitch.ms);
-    g += `<rect x="${hx - 7}" y="${top}" width="14" height="${H - 20 - top}" fill="rgba(245,185,66,.08)"/>`;
-    g += `<circle class="pulse" cx="${hx}" cy="${hy}" r="7" fill="none" stroke="var(--bad)" stroke-width="2"/>`;
-    g += `<circle cx="${hx}" cy="${hy}" r="5" fill="var(--bad)"/>`;
-    g += `<text x="${hx + 10}" y="${hy + 4}" style="fill:var(--bad);font-weight:600">61.8 ms</text>`;
+    g += `<rect x="${hx - 7}" y="${top}" width="14" height="${H - 20 - top}" style="fill:var(--sig);fill-opacity:.1"/>`;
+    g += `<circle class="pulse" cx="${hx}" cy="${hy}" r="7" fill="none" style="stroke:var(--sig)" stroke-width="2"/>`;
+    g += `<circle cx="${hx}" cy="${hy}" r="5" style="fill:var(--sig)"/>`;
+    g += `<text x="${hx + 10}" y="${hy + 4}" style="fill:var(--sigtx);font-weight:700">61.8 ms</text>`;
     lanes.forEach((ln, i) => {
       const ly = lanesTop + i * (laneH + gap);
-      g += `<rect x="${L}" y="${ly}" width="${W - L - R}" height="${laneH}" rx="3" fill="#1b2027"/>`;
+      g += `<rect x="${L}" y="${ly}" width="${W - L - R}" height="${laneH}" rx="2" style="fill:var(--hover)"/>`;
       if (!narrow) g += `<text x="${L - 6}" y="${ly + laneH / 2 + 4}" text-anchor="end" style="font-size:11px">${ln.name}</text>`;
-      for (const [et, dur] of ln.ev) g += `<rect x="${x(et)}" y="${ly + 3}" width="${Math.max(2, x(et + dur) - x(et))}" height="${laneH - 6}" rx="1" fill="${ln.col}"/>`;
+      for (const [et, dur] of ln.ev) g += `<rect x="${x(et)}" y="${ly + 3}" width="${Math.max(2, x(et + dur) - x(et))}" height="${laneH - 6}" rx="1" style="fill:${ln.col}"/>`;
     });
     for (let sec = 0; sec * 1000 <= t; sec++) g += `<text x="${x(sec * 1000)}" y="${H - 4}" text-anchor="middle">${sec} s</text>`;
     s.innerHTML = g;
