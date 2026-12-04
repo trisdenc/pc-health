@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1A1815"/><rect x="5" y="22.5" width="8.5" height="3.5" fill="#ECEAE4"/><polygon points="20.5,6 25,6 16.5,26 12,26" fill="#FF4D1C"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="512" height="512" role="img" aria-label="PC Health">
+<title>PC Health icon</title>
+<!-- PC Health: a paper heartbeat line, cut by the orange slash, on an ink key -->
+<rect width="32" height="32" rx="7" fill="#1A1815"/>
+<path d="M3.5 19 H7 L8.5 15.5 L10.5 23 L12 19 H28.5" fill="none" stroke="#ECEAE4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="20.5,6 25,6 16.5,26 12,26" fill="#FF4D1C"/>
+</svg>
