@@ -240,9 +240,40 @@ details p{padding-bottom:18px;max-width:70ch}
     </div>
   </section>
 
+  <section class="band" id="disk">
+    <div class="wrap feat">
+      <div class="txt">
+        <p class="kicker label">Disk usage</p>
+        <h2>See exactly what's filling your drive.</h2>
+        <p>Scan a drive or any folder and get every folder sorted by size, with a map of where the space goes and a breakdown by file type. A full 1.4 TB drive takes about five seconds. PC Health reads only names, sizes and dates, never what's in your files.</p>
+        <ul>
+          <li>Large &amp; old files: everything over 100 MB you haven't touched in a year</li>
+          <li>Duplicates: identical copies found by their contents, whatever they're called</li>
+          <li>Deletes go to the Recycle Bin, and Windows and app folders are never touched</li>
+        </ul>
+      </div>
+      <div class="shot"><picture><source srcset="img/usage-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/usage.webp" alt="A folder tree sorted by size beside a color map of the space each folder uses" width="1304" height="980" loading="lazy"></picture></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="unlock">
+    <div class="wrap feat">
+      <div class="txt">
+        <p class="kicker label">What's using this file?</p>
+        <h2>"File in use" — by what, exactly?</h2>
+        <p>When a file or folder won't delete, move or rename, drop it on Fix &amp; repair. PC Health asks Windows which apps have it open, then lets you close them properly so nothing loses unsaved work. Stuck for good? Delete it at the next restart.</p>
+        <ul>
+          <li>Processes: end several apps at once, or a whole process tree</li>
+          <li>Apps that stopped responding are flagged and can be ended in one click</li>
+        </ul>
+      </div>
+      <div class="shot"><picture><source srcset="img/unlock-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/unlock.webp" alt="The What's using this file card listing the app that has a folder open, with Close app and End task buttons" width="944" height="518" loading="lazy"></picture></div>
+    </div>
+  </section>
+
   <section class="band" id="everything">
     <div class="wrap">
-      <h2>Sixteen tools in one app.</h2>
+      <h2>Twenty tools in one app.</h2>
       <p class="sub" style="margin-top:12px;max-width:44em">Everything a PC-savvy friend would check, in one place, each explained in plain English and most with a one-click fix.</p>
       <div class="grid" id="tiles"></div>
     </div>
@@ -271,7 +302,7 @@ details p{padding-bottom:18px;max-width:70ch}
           <p class="amt display">Free</p>
           <p class="sub">No trial, no account, no ads</p>
           <ul>
-            <li>All sixteen tools, nothing locked</li>
+            <li>All twenty tools, nothing locked</li>
             <li>Stutter flight recorder and game history</li>
             <li>Crash, driver-change and hardware diagnosis</li>
             <li>Game mode with automatic undo</li>
@@ -343,7 +374,11 @@ details p{padding-bottom:18px;max-width:70ch}
     doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>',
     cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
     heart:'<path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/>',
-    list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'
+    list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+    map:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16M12 12h9M16.5 12v8"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    copy:'<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
   const tiles = [
     ['rec','Flight recorder','The last 90 seconds, always recorded. Press Ctrl+Shift+F12 after a hitch, or let it save automatically.','admin'],
@@ -351,9 +386,13 @@ details p{padding-bottom:18px;max-width:70ch}
     ['leak','Memory leaks','Apps and drivers that keep taking memory and never give it back, confirmed after 90 minutes of steady growth.',''],
     ['wave','Latency & stutter','Live driver latency, plus a scan that names the driver delaying your CPU, and a check of gaming settings.','scan needs admin'],
     ['mouse','Mouse & frame tests','Your mouse\'s real polling rate and jitter, and how smoothly your display presents frames.',''],
-    ['list','Processes','Every process with CPU, memory, GPU, disk and hard page faults, with known stutter-causing apps flagged.',''],
+    ['list','Processes','Every process with CPU, memory, GPU, disk and hard page faults. Flags stutter-causing and frozen apps, and ends several at once.',''],
     ['power','Startup apps','Turn sign-in apps on or off the same reversible way Task Manager does.',''],
     ['broom','Cleaner','Safe and Deep modes for temp files, caches and Windows Update leftovers. It skips anything in use.',''],
+    ['map','Disk usage','Every folder sorted by size, a map of the drive and a breakdown by file type.',''],
+    ['clock','Large & old files','Big files you haven\'t opened or changed in months, ready to send to the Recycle Bin.',''],
+    ['copy','Duplicate finder','Identical files found by their contents, with one copy of each always kept.',''],
+    ['lock','What\'s using this file?','Names the app holding a file that won\'t delete, and closes it safely.',''],
     ['wrench','Fix & repair','Driver resets, disk checks, Windows\' own system file repair, page file and standby memory fixes, with live output.',''],
     ['heart','System health','A health score, hardware summary, drive space and two weeks of Windows error logs in plain English.',''],
     ['cpu','Overview','CPU, memory, GPU, disk, network and driver latency at a glance, with a panel for what\'s wrong right now.',''],
