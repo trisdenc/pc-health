@@ -39,7 +39,7 @@
   <header class="arthead">
     <h1>How to free up disk space on Windows 11 safely (and what never to delete)</h1>
     <p class="lead">Drive C is almost full. What you can safely delete on Windows 11, what you must never remove by hand, and why a nearly full SSD gets slower as well as tighter.</p>
-    <p class="meta">By Trisden &middot; December 1, 2026 &middot; 4 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
+    <p class="meta">By Trisden &middot; December 1, 2026 &middot; 5 min read &middot; <a href="../index.html#troubleshooting">Troubleshooting</a></p>
 
   </header>
   <div class="layout">
@@ -140,7 +140,7 @@ powercfg /h off             # deletes the file: removes Hibernate and Fast Start
 <p>An SSD can only write to blocks that have been erased, and its controller needs spare free space to reorganise data in the background. Many consumer SSDs also use part of their free space as a fast write cache, which shrinks as the drive fills. A nearly full SSD therefore writes more slowly and wears a little faster. A common rule of thumb is to keep at least 10–20% free. Windows also needs room for feature updates and for the page file to grow.</p>
 <p>If the drive is still slow once there's space again, <a href="../100-percent-disk-usage/index.html">100% disk usage</a> covers the other causes, and if Windows itself seems damaged, <a href="../sfc-dism-chkdsk-repair-windows/index.html">SFC, DISM and CHKDSK</a> explains how to repair it.</p>
 <h2 id="how-pc-health-helps">How PC Health helps</h2>
-<p>PC Health's Cleaner has a Safe mode (your temp files, Windows temp, the thumbnail cache and crash reports) and a Deep mode that adds browser and Discord or Steam web caches without touching logins or cookies, the Windows Update and Delivery Optimization caches, old servicing logs, component store cleanup through DISM, and the Recycle Bin. Shader caches are never selected automatically, and files in use are skipped. The audit also warns when a drive is nearly full.</p>
+<p>PC Health's Cleaner has a Safe mode (your temp files, Windows temp, the thumbnail cache and crash reports) and a Deep mode that adds browser and Discord or Steam web caches without touching logins or cookies, the Windows Update and Delivery Optimization caches, old servicing logs, component store cleanup through DISM, and the Recycle Bin. Shader caches are never selected automatically, and files in use are skipped. The audit also warns when a drive is nearly full. To find what's actually taking the space, its Disk usage section maps a whole drive by folder and file type in seconds, and Large &amp; old files and Duplicates list forgotten downloads and identical copies, which go to the Recycle Bin rather than being deleted outright.</p>
 
       <aside class="cta">
         <img src="../../img/icon.svg" alt="" width="56" height="56">
