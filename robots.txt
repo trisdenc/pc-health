@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://trisdenc.github.io/pc-health/sitemap.xml
